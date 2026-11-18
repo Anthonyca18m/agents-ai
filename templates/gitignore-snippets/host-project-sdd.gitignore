@@ -1,0 +1,8 @@
+# SDD agent kit — local only (do not nest agent-sdd / .agents into this git repo)
+.agents/
+agent-sdd/
+
+# Optional: uncomment if you also keep AGENTS.md private
+# AGENTS.md
+
+# openspec/ is intentionally NOT ignored — commit product specs/changes when useful

@@ -1,0 +1,136 @@
+# Shared SDD hooks
+
+Read this from every `sdd-*` skill when relevant. Do not invent tooling that is not installed; detect first.
+
+Also read **`engineering.md`** (same folder) for **security**, **repo style**, tests, and **Definition of Done** during propose / apply / verify / review.
+
+Also read **`docs-policy.md`** so specs are not duplicated into manuals.
+
+## Engram
+
+- At start of explore / propose / onboard / guide: call `mem_context` and `mem_search` for the project topic.
+- After decisions, DB policy, or archive: `mem_save` with What / Why / Where.
+- Never paste secrets from memory into chat or files.
+
+## graphify
+
+**Mode for this kit: code-only** (AST / code extract — no docs/papers/images LLM pass).
+
+| Action | Command |
+| --- | --- |
+| First build (no `graphify-out/`) | `/graphify .` on a code repo (AST-only corpus) **or** ensure code-only path — do **not** pull in docs/raw semantic corpus for SDD refresh |
+| After a completed change | `graphify update .` — re-extracts **code** only, no LLM |
+
+- **Query** before explore/propose/apply/verify when `graphify-out/graph.json` exists.
+- **Mandatory refresh** when a change is **completed in the chat** — meaning: all apply tasks checked, or verify clean + user accepts done, or user says the change/feature is finished. Do this **before** ending that turn / before the next SDD iteration (update specs → next explore/propose).
+- Refresh is **default, not optional**: run `graphify update .` (create graph first if missing). Brief note in chat: `graphify: code update ok` (or show error).
+- Do **not** wait for the user to remember; without this the next spec iteration works on a stale map.
+- Obsidian vault (`--obsidian`) only if the user already uses one and asks; never required for the mandatory code update.
+- Mid-task while still coding: no need to refresh every checkbox — only when the **change** (or the implementation slice in that chat) is done.
+
+## RTK
+
+- If `rtk` is on PATH, wrap noisy shell (install, test, build, lint) with `rtk <cmd>`.
+- Keep failures visible; do not hide non-zero exits.
+
+## Caveman
+
+- Keep **chat** short: answer first, little filler.
+- Keep **artifacts** (proposal, specs, tasks, design) clear and complete — not caveman grammar.
+- Never shorten code, paths, commands, or error strings incorrectly.
+
+## pnpm
+
+- **Greenfield:** use pnpm only (`packageManager` field, `corepack enable`). No new `package-lock.json` / `yarn.lock`.
+- **Legacy:** detect lockfile; respect it. Advise migration to pnpm; never force without user OK.
+
+## IDEs: Cursor vs Antigravity
+
+- **Same kit files:** `.agents/skills/sdd-*`, `AGENTS.md`, `openspec/`.
+- **Antigravity also loads:** `GEMINI.md`, `.agents/rules/*.md` (seeded by bootstrap).
+- **Cursor:** heavier MCP (Context7, Engram) — prefer for company / precise API work.
+- **Antigravity:** prefer for personal projects or long sessions when Cursor token burn is high — same SDD cycle (`sdd-guide`).
+- Do not maintain two different workflows; only the IDE host changes.
+
+## Context7 (docs oficiales / APIs actuales)
+
+Use **before** writing or changing code that depends on a framework or library API (React, Next, Vue, Laravel, Prisma, Express, Tailwind, etc.). Do **not** rely on training memory for current APIs when Context7 is available.
+
+1. `resolve-library-id` with `libraryName` + short `query` for the task.
+2. Prefer official / primary package IDs; honor version pins from the project (`package.json`, composer, etc.) when Context7 offers version-specific IDs.
+3. `query-docs` with `libraryId` + one concept per call (split routing vs auth vs caching, etc.).
+4. Code from those docs; cite library/version when relevant.
+
+**Fallback** if Context7 MCP is missing/unauthenticated: fetch the official docs URL (framework site / pkg docs) via web tools; say you used fallback. Still prefer project-local examples (graphify / existing code) for *this* repo's patterns.
+
+**When not required:** pure business logic with no library API, or the user pasted the exact API to use.
+
+## DB gate
+
+Before migrations, seeds, `db push`, `DROP`/`TRUNCATE`, bulk `UPDATE`/`DELETE`, or ORM commands that mutate a live DB, ask once per session (unless answered):
+
+> ¿Permites escrituras directas a la DB en esta sesión (migraciones / updates / deletes)?  
+> (1) No — solo generar archivos/SQL, yo aplico a mano  
+> (2) Sí, solo local / docker  
+> (3) Sí, también remoto/servidor (peligroso)
+
+- Default if unclear or unanswered: **(1) No**.
+- Never assume `.env` host is local; remote/cloud URLs reinforce default No.
+- Standing project policy (“nunca tocar DB remota”) → save with Engram.
+- Tag DB-touching tasks with `#db` in `tasks.md`.
+
+## gitignore
+
+### Host project (empresa / app donde instalas el kit)
+
+- **Ignore the kit**, never nest `agent-sdd` as a git submodule of the client repo:
+  - `.agents/`
+  - `agent-sdd/`
+- **Do not ignore** `openspec/` by default — product specs/changes may be committed.
+- Snippet: `templates/gitignore-snippets/host-project-sdd.gitignore`
+- Propose **additive** diffs; apply kit-ignore lines on bootstrap (safe/required). Other stack lines: confirm with user.
+- If secrets appear tracked: warn; suggest `git rm --cached` (no force-push unless asked).
+
+### Kit repo itself (`.agents` / future `agent-sdd`)
+
+- Has its own `.gitignore`: ignore local dogfood `openspec/`, plans/specs dumps, `.cursor/rules`, env, tooling noise.
+- Source of the kit (skills, templates, bootstrap, README) is what gets versioned in `agent-sdd`.
+
+## Cross-repo (back ↔ front)
+
+- Each repo has its **own** `openspec/`. No shared openspec folder.
+- Order: **contract first** on back/API change → then front/consumer change that matches the contract.
+- In proposal: note the sibling repo + contract fields/errors. Tag `#breaking` if clients must change.
+- After back change is reviewed/archived: guide must ask to start the front change (or confirm N/A).
+
+## Git gate (commit / push / PR)
+
+**When:** only after a change is **complete and tested** (verify DoD + review ready) — typically at end of **`sdd-review`**, or when user says the feature/module is done.
+
+**Ask once:**
+
+> Cambio completo y testeado. ¿Git?  
+> (0) Nada  
+> (1) Commit  
+> (2) Commit + push  
+> (3) Commit + push + abrir PR  
+> (4) Solo listar fixes / no git
+
+- Default if unclear: **(0) Nada**.
+- Never commit/push/PR mid-apply unless the user explicitly asks in that moment.
+- Never `--no-verify`, force-push, or amend pushed commits unless user explicitly requests.
+- Follow the host repo’s commit style when (1)–(3).
+
+## Ship (deploy) — light checklist
+
+Ask only if the change implies deploy / migration on a shared environment (after git gate or instead if already merged):
+
+> ¿Ship? (1) No / solo local (2) Checklist staging (3) Prod — peligroso  
+
+Staging/prod: confirm migrations under DB policy, rollback note from proposal, feature flag if any. **Never deploy silently.**
+
+## Tests (visible step)
+
+- Prefer `#test` tasks in `tasks.md` when the area is testable.
+- Apply implements code **and** tests; DoD requires tests pass (or user waive) before review/git gate.
+- If the repo has no test harness: note “no test runner” once; do not invent a heavy framework without user OK.

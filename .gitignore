@@ -1,0 +1,36 @@
+# --- Kit repo (agent-sdd) local / dogfood — not kit source ---
+# Product SDD artifacts must live in the *host* project (openspec/), not here.
+/openspec/
+/docs/superpowers/specs/
+/docs/superpowers/plans/
+
+# Cursor / agent local rules dumped into the kit by mistake
+.cursor/
+/rules/
+*.rule.mdc
+
+# Local notes / drafts
+*.local.md
+scratch/
+tmp/
+.tmp/
+
+# Env / OS / IDE
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Tooling noise
+graphify-out/
+.engram/
+.rtk/cache/
+node_modules/
+*.log
+coverage/
+*.sqlite
+*.db

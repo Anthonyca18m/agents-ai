@@ -1,0 +1,32 @@
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs / coverage
+*.log
+coverage/
+.nyc_output/
+
+# Agent / local tooling
+graphify-out/
+.engram/
+.rtk/cache/
+
+# SDD kit inside a host repo (company / local install) — see host-project-sdd.gitignore
+.agents/
+agent-sdd/
+
+# Local DBs
+*.sqlite
+*.sqlite3
+*.db

@@ -1,0 +1,29 @@
+schema: spec-driven
+
+context: |
+  Package manager (greenfield): pnpm only. Do not introduce npm/yarn lockfiles on new projects.
+  Existing projects: detect package-lock.json / yarn.lock / pnpm-lock.yaml and respect it; advise migration to pnpm when useful.
+  Memory: Engram (mem_context / mem_search / mem_save).
+  Code map: graphify code-only. Query graphify-out/ when present. After each completed change in a chat, run `graphify update .` (code extract, no LLM) so the next spec iteration is current; first build with /graphify . if missing.
+  Shell noise: prefer rtk for noisy test/build/install commands when available.
+  Chat voice: Caveman-style brevity in chat; keep specs/proposal/tasks clear and complete (not caveman grammar).
+  Docs: Before coding against framework/library APIs, use Context7 (resolve-library-id → query-docs) for current official docs; honor project version pins. Fallback to official doc URLs if Context7 unavailable.
+  Engineering: Follow engineering.md + docs-policy.md — security, #test, DoD, no duplicate manuals. Tag #db #security #breaking #test #docs.
+  Git gate: after complete+tested (sdd-review), ask before commit/push/PR; default do nothing.
+  Cross-repo: back/API contract first, then front; each repo has its own openspec/.
+  Cycle: apply → verify → review → sync → archive.
+  DB safety: NEVER run migrations, seeds, DROP/TRUNCATE, bulk UPDATE/DELETE, or schema pushes against a database until the user explicitly allows destructive/direct DB writes for this session (or per-command). Prefer dry-run / generate-only when unsure. Assume remote/shared server DBs are unsafe by default.
+  Gitignore: during onboard (and when gaps appear), propose concrete .gitignore improvements; apply only with user OK.
+
+rules:
+  proposal:
+    - One change = one coherent outcome; refuse kitchen-sink changes
+  specs:
+    - Prefer Given/When/Then scenarios
+    - Explicit out-of-scope
+  tasks:
+    - Small, ordered, checkbox tasks; mark deps when needed
+    - Flag any task that touches DB schema/data; those require the DB gate before execution
+  apply:
+    - Ask DB gate before first destructive DB action in the session if not already answered
+    - Prefer guided flow via sdd-guide when user is unsure which slash skill to run

@@ -1,0 +1,120 @@
+# SDD Agent Kit (estilo OpenSpec)
+
+Kit genérico de **Spec-Driven Development**. Skills `sdd-*`, layout `openspec/`, bootstrap + [autoskills](https://github.com/midudev/autoskills).
+
+**Dos modos (mismo kit):**
+
+| Modo | Uso | Git del proyecto host |
+| --- | --- | --- |
+| **Dentro del proyecto** | Empresa / repo del cliente | Ignorar `.agents/` y `agent-sdd/` — el kit **no** se sube ni se anida |
+| **Kit aparte** | Proyectos tuyos back/front | Igual: bootstrap copia skills locales; host ignora el kit; **`openspec/` sí se puede commitear** |
+
+```text
+agent-sdd/                 ← repo del kit (tiene SU propio .gitignore)
+repo-empresa/              ← .gitignore → .agents/  +  agent-sdd/
+├── .agents/               ← local only (gitignored)
+├── openspec/              ← specs del producto (SÍ van a git si aportan)
+└── …
+
+mi-app-back/               ← mismo patrón
+mi-app-front/
+```
+
+Ver [EXTRACT.md](EXTRACT.md).
+
+**No es Speckit.** El curso de canchas sigue en `my-project/` con `speckit-*`.
+
+## Cursor vs Antigravity
+
+Mismo kit en ambos (Antigravity también lee `GEMINI.md` + `.agents/rules/`).
+
+| IDE | Cuándo |
+| --- | --- |
+| **Cursor** | Empresa, MCP (Context7, Engram), trabajo “preciso” |
+| **Antigravity** | Personal, sesiones largas, cuando Cursor quema muchos tokens |
+
+Abre la **misma carpeta de proyecto** en el IDE que toque ese día.
+
+## Empezar un proyecto nuevo
+
+```bash
+mkdir -p ~/projects/mi-app && cd ~/projects/mi-app
+# desde el kit:
+/path/to/agent-sdd/bootstrap.sh . --skip-autoskills   # o con autoskills
+```
+
+Abre la carpeta en **Cursor o Antigravity** y di: **“nuevo proyecto”** / usa **`sdd-new-project`** → luego **`sdd-guide`** para la primera feature.
+
+Empresa (repo ya existe): `bootstrap.sh .` → **`sdd-onboard`** → **`sdd-guide`**.
+
+## Quick start (repo existente)
+
+```bash
+./bootstrap.sh /ruta/al/back
+./bootstrap.sh /ruta/al/front
+./bootstrap.sh /ruta/al/back --skip-autoskills   # sin red
+```
+
+En el chat de **ese** proyecto:
+
+1. `sdd-onboard` (existente) o `sdd-new-project` (vacío)  
+2. `sdd-guide` — conduce el ciclo  
+
+Se siembran **`AGENTS.md`**, **`GEMINI.md`**, `.agents/rules/`.
+
+## Flujo recomendado
+
+```text
+new-project → onboard → explore → propose → (update)
+  → apply (código + #test) → verify → review (+ ¿git?) → sync → archive
+  → (¿front/back hermano?) → (¿ship?)
+```
+
+| Skill | Para qué |
+| --- | --- |
+| `sdd-guide` | Conductor del ciclo |
+| `sdd-new-project` | Greenfield / carpeta vacía |
+| `sdd-onboard` | Primer setup / adaptar repo existente |
+| `sdd-explore` | Pensar la idea |
+| `sdd-propose` | proposal + specs + tasks |
+| `sdd-update` | Corregir el plan |
+| `sdd-apply` | Implementar + tests (`#test`, gate DB) |
+| `sdd-verify` | ¿cumple specs/tasks/DoD? |
+| `sdd-review` | Review + **pregunta commit/push/PR** si completo y testeado |
+| `sdd-sync` | Specs canónicas |
+| `sdd-archive` | Cerrar change |
+
+Cross-stack: change en **back** (contrato) → luego **front**. Docs: `openspec/` es la verdad; no duplicar manuales (`docs-policy.md`).
+
+## Políticas
+
+- **pnpm** en proyectos nuevos. Legacy: detectar lockfile, no forzar.
+- **DB:** default no migraciones/updates directos. Pregunta (1) no / (2) local / (3) remoto.
+- **Git:** al terminar change completo+testeado (en `sdd-review`), pregunta (0) nada / (1) commit / (2) push / (3) PR.
+- **Gitignore host:** bootstrap añade `.agents/` + `agent-sdd/`. **No** ignora `openspec/`.
+- **Gitignore del kit:** `.agents/.gitignore` excluye dogfood (`openspec/`, plans/specs, rules locales).
+- Artefactos de producto en `openspec/` (forma OpenSpec, **sin** CLI OpenSpec).
+
+## Tooling (hooks)
+
+Detalle en `skills/_shared/hooks.md`:
+
+| Tool | Rol |
+| --- | --- |
+| Engram | Memoria entre sesiones |
+| graphify (code-only) | Mapa del código; **`graphify update .` al completar cada change** en el chat |
+| RTK | Menos ruido en shell |
+| Caveman | Chat corto |
+| **Context7** | Docs oficiales/actuales al codear APIs de frameworks/libs |
+| autoskills | Skills de stack al bootstrap |
+
+Calidad: `_shared/engineering.md` + `docs-policy.md` (specs ≠ manuales redundantes).
+
+No se instalan en el kit; deben estar en tu máquina / MCP. Si Context7 pide auth en Cursor, conéctalo para que `sdd-apply` no caiga solo al fallback.
+
+## Troubleshooting
+
+- **autoskills falla:** el copy de `sdd-*` igual quedó. `npx autoskills -a cursor` (Node ≥ 22.6).
+- **Skills no aparecen:** abre el proyecto donde corriste bootstrap (raíz con `.agents/skills/`).
+- **Context7 no responde:** Settings → MCP → autenticar Context7; el kit usará docs oficiales por URL como fallback.
+- **Actualizar kit en un proyecto:** vuelve a correr `./bootstrap.sh /path/al/proyecto --skip-autoskills`.
