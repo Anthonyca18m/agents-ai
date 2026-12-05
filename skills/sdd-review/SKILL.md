@@ -28,11 +28,12 @@ Runs **after verify**, **before sync** (or right before archive if sync already 
    - Missing file or `fix-required` → verdict **fix first** (no Git gate yet)
 4. Short verdict: **ready** | **fix first** (list fixes).
 5. If **ready** and change is **complete + tested** → **Git gate** (hooks): ask once what to do:
-   - (0) Nada — solo seguir SDD  
+   Ask in the user's language (hooks § Language / Git gate). English meaning:  
+   - (0) Nothing — continue SDD only  
    - (1) Commit  
    - (2) Commit + push  
    - (3) Commit + push + PR  
-   - (4) Solo indicar fixes / no git  
+   - (4) Only list fixes / no git  
    Never commit/push/PR without this answer. Never `--no-verify` / force-push unless user explicitly asks.
 6. Cross-repo: if this was **back** with `#breaking` / API contract, remind: open matching change on **front** (or vice versa).
 7. Ship: if deploy/migration to shared env is implied, ask ship checklist (hooks § Ship) — do not deploy silently. Ship/public may reinforce L2 from secure-review.

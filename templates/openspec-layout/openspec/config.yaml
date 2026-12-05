@@ -6,7 +6,7 @@ context: |
   Memory: Engram (mem_context / mem_search / mem_save).
   Code map: graphify code-only. Query graphify-out/ when present. After each completed change in a chat, run `graphify update .` (code extract, no LLM) so the next spec iteration is current; first build with /graphify . if missing.
   Shell noise: prefer rtk for noisy test/build/install commands when available.
-  Chat voice: Caveman-style brevity in chat; keep specs/proposal/tasks clear and complete (not caveman grammar).
+  Chat voice: Caveman-style brevity in chat; mirror the user's language (ES/EN). Kit files stay English; skill names stay sdd-*. Keep specs/proposal/tasks clear and complete (not caveman grammar).
   Docs: Before coding against framework/library APIs, use Context7 (resolve-library-id → query-docs) for current official docs; honor project version pins. Fallback to official doc URLs if Context7 unavailable.
   Engineering: Follow engineering.md + docs-policy.md — security, #test, DoD, no duplicate manuals. Tag #db #security #breaking #test #docs.
   Architecture: Read openspec/architecture.md when present; match profile S/M/L and composition rules (architecture-profiles.md).

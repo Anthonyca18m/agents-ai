@@ -16,10 +16,11 @@ Read `../_shared/hooks.md`, `../_shared/engineering.md`, and `../_shared/archite
 2. Read `tasks.md`, `proposal.md`, specs (and design if present). Query graphify if `graphify-out/` exists.
 3. **DB gate** — before any `#db` task or migration-like command, if not answered this session, ask:
 
-   > ¿Permites escrituras directas a la DB en esta sesión (migraciones / updates / deletes)?  
-   > (1) No — solo generar archivos/SQL, yo aplico a mano  
-   > (2) Sí, solo local / docker  
-   > (3) Sí, también remoto/servidor (peligroso)
+   Ask in the user's language (see hooks § Language). English meaning:  
+   > Allow direct DB writes this session (migrations / updates / deletes)?  
+   > (1) No — generate files/SQL only  
+   > (2) Yes, local / docker only  
+   > (3) Yes, including remote/server (dangerous)
 
    - Default unanswered → **(1) No** (generate only).
 4. **Context7 first** for any task that touches framework/library APIs — follow `../_shared/hooks.md` § Context7 (resolve → query-docs → then code). Match versions from the project lockfile/manifest when possible.

@@ -25,6 +25,8 @@ grep -q 'Agent hosts' skills/sdd-new-project/SKILL.md || { echo "new-project mis
 grep -q 'Criticality' templates/artifacts/proposal.md || { echo "proposal missing Criticality"; fail=1; }
 grep -q 'Critical security gate' skills/_shared/hooks.md || { echo "hooks missing critical gate"; fail=1; }
 grep -q 'Host agents' skills/_shared/hooks.md || { echo "hooks missing host agents"; fail=1; }
+grep -q 'Language (tokens' skills/_shared/hooks.md || { echo "hooks missing language policy"; fail=1; }
+grep -q 'sdd-guide' skills/sdd-guide/SKILL.md || { echo "sdd-guide name changed"; fail=1; }
 grep -q -- '--hosts' bootstrap.sh || { echo "bootstrap missing --hosts"; fail=1; }
 grep -q '\.claude/' templates/gitignore-snippets/host-project-sdd.gitignore || { echo "gitignore missing .claude/"; fail=1; }
 bash -n bootstrap.sh || fail=1

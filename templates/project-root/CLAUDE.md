@@ -4,6 +4,8 @@ This project uses the **SDD agent kit** (OpenSpec-shaped).
 Skills: `.claude/skills/sdd-*` (synced from `.agents/skills/` via bootstrap).  
 Also see `AGENTS.md` (same policies for Cursor / OpenCode).
 
+**Language:** kit instructions = English; skill names = `sdd-*`; chat = mirror the user's language.
+
 ## Default workflow
 
 1. Prefer **`sdd-guide`** (or `/sdd-guide`) — apply → verify → review (secure-review if critical) → sync → archive.

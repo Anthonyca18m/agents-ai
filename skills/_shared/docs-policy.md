@@ -20,4 +20,4 @@ Only if the user asks, or the change is a **whole module/product surface** that 
 
 ## Module-complete heuristic
 
-“Módulo completo” → ensure **canonical specs** are synced (`sdd-sync`). Extra user/tech doc = **optional**, explicit task (`#docs`) only when needed for onboarding or external users.
+“Whole module” complete → ensure **canonical specs** are synced (`sdd-sync`). Extra user/tech doc = **optional**, explicit task (`#docs`) only when needed for onboarding or external users.

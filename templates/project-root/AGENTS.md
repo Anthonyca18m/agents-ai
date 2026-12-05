@@ -2,6 +2,8 @@
 
 This project uses the **SDD agent kit** (OpenSpec-shaped). Skills live in `.agents/skills/sdd-*`.
 
+**Language:** kit files are English (token-efficient). Skill names stay `sdd-*`. Reply to the user in **their** language (ES/EN).
+
 **Hosts:** Ask which agent(s) you use — **Cursor**, **Antigravity**, **Claude Code**, **OpenCode** (see `_shared/host-agents.md`).  
 - Cursor / OpenCode: this `AGENTS.md` + `.agents/skills/`  
 - Antigravity: also `GEMINI.md` + `.agents/rules/`  

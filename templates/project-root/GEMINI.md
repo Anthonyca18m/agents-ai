@@ -3,6 +3,8 @@
 This file mirrors project SDD rules for **Google Antigravity** (and Gemini tooling).  
 Cursor users: see `AGENTS.md` (same policies).
 
+**Language:** kit instructions = English; skill names = `sdd-*`; chat = mirror the user's language.
+
 Skills: `.agents/skills/sdd-*`  
 Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-profiles.md` + `security-critical.md` + `host-agents.md`
 

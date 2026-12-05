@@ -1,62 +1,56 @@
-# Extraer este kit a su propio repo
+# Extract this kit to its own repo
 
-Hoy vive en `app-mis-finanzas/.agents/`. El contenido de **esta carpeta** es el futuro repo `agent-sdd`.
+This folder is the **agents-ai** / future **agent-sdd** kit source (already pushable as `Anthonyca18m/agents-ai`).
 
-## Layout objetivo
+## Target layout
 
 ```text
-agent-sdd/                 # repo del kit (esto)
+agent-sdd/                 # kit repo (this)
 ├── README.md
 ├── EXTRACT.md
 ├── bootstrap.sh
 ├── skills/
-│   ├── _shared/hooks.md
+│   ├── _shared/
 │   └── sdd-*/
 └── templates/
     ├── artifacts/
+    ├── architecture/
     ├── gitignore-snippets/
     ├── new-project/
     ├── openspec-layout/
-    └── project-root/AGENTS.md
+    └── project-root/   # AGENTS.md, CLAUDE.md, GEMINI.md
 
 ~/projects/
-├── mi-app-back/           # ./agent-sdd/bootstrap.sh ../mi-app-back
-└── mi-app-front/          # ./agent-sdd/bootstrap.sh ../mi-app-front
+├── mi-app-back/           # ./bootstrap.sh ../mi-app-back --hosts=...
+└── mi-app-front/          # ./bootstrap.sh ../mi-app-front --hosts=...
 ```
 
-Cada app (back/front) queda con:
+Each app (back/front) ends up with:
 
 ```text
 mi-app-back/
-├── .gitignore             # debe incluir .agents/ y agent-sdd/
-├── AGENTS.md
-├── openspec/              # SÍ se puede commitear (specs del producto)
-└── .agents/               # NO se commitea (kit local + su propio .gitignore)
-    ├── .gitignore
+├── .gitignore             # must include .agents/, .claude/, agent-sdd/
+├── AGENTS.md              # (+ CLAUDE.md / GEMINI.md as needed)
+├── openspec/              # OK to commit (product specs)
+└── .agents/               # do NOT commit (local kit copy)
     ├── skills/sdd-*
     └── templates/
 ```
 
-## Pasos de extracción
+## Install into projects
 
 ```bash
-# 1) Crear repo vacío agent-sdd
-# 2) Copiar el contenido de .agents/ (no el padre del curso)
-cp -R app-mis-finanzas/.agents/. agent-sdd/
-cd agent-sdd && git init  # o remote existente
-
-# 3) Instalar en proyectos
-./bootstrap.sh /path/to/mi-app-back --skip-autoskills   # o sin flag
-./bootstrap.sh /path/to/mi-app-front
+./bootstrap.sh /path/to/mi-app-back --skip-autoskills --hosts=cursor,claude-code
+./bootstrap.sh /path/to/mi-app-front --hosts=all
 ```
 
-## Actualizar proyectos cuando el kit cambie
+## Update projects when the kit changes
 
-Desde el repo kit:
+From the kit repo:
 
 ```bash
-./bootstrap.sh /path/to/mi-app-back --skip-autoskills
-./bootstrap.sh /path/to/mi-app-front --skip-autoskills
+./bootstrap.sh /path/to/mi-app-back --skip-autoskills --hosts=all
+./bootstrap.sh /path/to/mi-app-front --skip-autoskills --hosts=all
 ```
 
-Sobrescribe solo `sdd-*` + `_shared` + templates del kit. No borra otras skills ni `openspec/changes/`.
+Overwrites only kit `sdd-*` + `_shared` + templates (and re-syncs `.claude/skills` when Claude is a host). Does not delete other skills or `openspec/changes/`.

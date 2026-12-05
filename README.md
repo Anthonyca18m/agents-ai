@@ -1,134 +1,132 @@
-# SDD Agent Kit (estilo OpenSpec)
+# SDD Agent Kit (OpenSpec-shaped)
 
-Kit genérico de **Spec-Driven Development**. Skills `sdd-*`, layout `openspec/`, bootstrap + [autoskills](https://github.com/midudev/autoskills).
+Generic **Spec-Driven Development** kit. Skills `sdd-*`, `openspec/` layout, bootstrap + [autoskills](https://github.com/midudev/autoskills).
 
-**Dos modos (mismo kit):**
+**Language:** kit instructions are **English** (fewer tokens). Skill/command names stay `sdd-*`. Chat with the user mirrors **their** language (ES or EN).
 
-| Modo | Uso | Git del proyecto host |
+**Two modes (same kit):**
+
+| Mode | Use | Host project git |
 | --- | --- | --- |
-| **Dentro del proyecto** | Empresa / repo del cliente | Ignorar `.agents/` y `agent-sdd/` — el kit **no** se sube ni se anida |
-| **Kit aparte** | Proyectos tuyos back/front | Igual: bootstrap copia skills locales; host ignora el kit; **`openspec/` sí se puede commitear** |
+| **Inside the project** | Company / client repo | Ignore `.agents/`, `.claude/`, `agent-sdd/` — kit is **not** nested/pushed |
+| **Separate kit** | Your back/front apps | Same: bootstrap copies local skills; host ignores kit; **`openspec/` may be committed** |
 
 ```text
-agent-sdd/                 ← repo del kit (tiene SU propio .gitignore)
-repo-empresa/              ← .gitignore → .agents/  +  agent-sdd/
+agents-ai/                 ← kit repo
+repo-company/              ← .gitignore → .agents/  .claude/  agent-sdd/
 ├── .agents/               ← local only (gitignored)
-├── openspec/              ← specs del producto (SÍ van a git si aportan)
+├── openspec/              ← product specs (OK to commit)
 └── …
-
-mi-app-back/               ← mismo patrón
-mi-app-front/
 ```
 
-Ver [EXTRACT.md](EXTRACT.md).
+See [EXTRACT.md](EXTRACT.md).
 
-**No es Speckit.** El curso de canchas sigue en `my-project/` con `speckit-*`.
+**Not Speckit.** Court-booking course skills stay elsewhere as `speckit-*`.
 
 ## Hosts (Cursor / Antigravity / Claude Code / OpenCode)
 
-Pregunta **qué agentes usarás** y siembra solo lo necesario (`--hosts` o prompt interactivo).
+Ask **which agents you will use** and seed only what is needed (`--hosts` or interactive prompt).
 
 | Host | Instructions | Skills |
 | --- | --- | --- |
 | **Cursor** | `AGENTS.md` | `.agents/skills/` |
 | **Antigravity** | `GEMINI.md` + `AGENTS.md` | `.agents/skills/` + `.agents/rules/` |
-| **Claude Code** | `CLAUDE.md` | `.claude/skills/` (copia sync desde `.agents/skills`) |
-| **OpenCode** | `AGENTS.md` | `.agents/skills/` (compat nativo) |
+| **Claude Code** | `CLAUDE.md` | `.claude/skills/` (synced copy from `.agents/skills`) |
+| **OpenCode** | `AGENTS.md` | `.agents/skills/` (native compat) |
 
 ```bash
-./bootstrap.sh /ruta/proyecto --skip-autoskills --hosts=cursor,claude-code
-./bootstrap.sh /ruta/proyecto --hosts=all
-# TTY sin --hosts → pregunta (1)–(5)
+./bootstrap.sh /path/to/project --skip-autoskills --hosts=cursor,claude-code
+./bootstrap.sh /path/to/project --hosts=all
+# TTY without --hosts → prompt (1)–(5)
 ```
 
-Mismo ciclo SDD en todos. Detalle: `skills/_shared/host-agents.md`.
+Same SDD cycle on every host. Details: `skills/_shared/host-agents.md`.
 
-## Empezar un proyecto nuevo
+## Start a new project
 
 ```bash
-mkdir -p ~/projects/mi-app && cd ~/projects/mi-app
-# desde el kit:
-/path/to/agent-sdd/bootstrap.sh . --skip-autoskills   # o con autoskills
+mkdir -p ~/projects/my-app && cd ~/projects/my-app
+/path/to/agents-ai/bootstrap.sh . --skip-autoskills --hosts=all
 ```
 
-Abre la carpeta en el host elegido y di: **“nuevo proyecto”** / usa **`sdd-new-project`** (pregunta **agent hosts** → **deploy/runtime** → stack → escribe `openspec/architecture.md`) → luego **`sdd-guide`**.
+Open the folder in your chosen host and say **“new project”** / run **`sdd-new-project`** (asks **agent hosts** → **deploy/runtime** → stack → writes `openspec/architecture.md`) → then **`sdd-guide`**.
 
-Empresa (repo ya existe): `bootstrap.sh .` → **`sdd-onboard`** (incluye architecture si falta) → **`sdd-guide`**.
+Existing company repo: `bootstrap.sh . --hosts=…` → **`sdd-onboard`** → **`sdd-guide`**.
 
-## Quick start (repo existente)
+## Quick start (existing repo)
 
 ```bash
-./bootstrap.sh /ruta/al/back
-./bootstrap.sh /ruta/al/front
-./bootstrap.sh /ruta/al/back --skip-autoskills   # sin red
+./bootstrap.sh /path/to/back --hosts=cursor,claude-code
+./bootstrap.sh /path/to/front --hosts=all
+./bootstrap.sh /path/to/back --skip-autoskills --hosts=all
 ```
 
-En el chat de **ese** proyecto:
+In that project’s chat:
 
-1. `sdd-onboard` (existente) o `sdd-new-project` (vacío)  
-2. `sdd-guide` — conduce el ciclo  
+1. `sdd-onboard` (existing) or `sdd-new-project` (empty)  
+2. `sdd-guide` — runs the cycle  
 
-Se siembran **`AGENTS.md`**, **`GEMINI.md`**, `.agents/rules/`.
+Seeds **`AGENTS.md`**, and **`GEMINI.md` / `CLAUDE.md`** as needed, plus `.agents/rules/` for Antigravity.
 
-## Flujo recomendado
+## Recommended flow
 
 ```text
 new-project → onboard → explore → propose → (update)
-  → apply (código + #test) → verify
-  → review (+ secure-review si critical) (+ ¿git?) → sync → archive
-  → (¿front/back hermano?) → (¿ship?)
+  → apply (code + #test) → verify
+  → review (+ secure-review if critical) (+ git?) → sync → archive
+  → (sibling front/back?) → (ship?)
 ```
 
-| Skill | Para qué |
+| Skill | Purpose |
 | --- | --- |
-| `sdd-guide` | Conductor del ciclo |
-| `sdd-new-project` | Greenfield: deploy-first + architecture.md |
-| `sdd-onboard` | Primer setup / adaptar repo existente |
-| `sdd-explore` | Pensar la idea |
+| `sdd-guide` | Cycle conductor |
+| `sdd-new-project` | Greenfield: hosts + deploy-first + architecture.md |
+| `sdd-onboard` | First setup / adapt existing repo |
+| `sdd-explore` | Think through the idea |
 | `sdd-propose` | proposal + specs + tasks (+ criticality) |
-| `sdd-update` | Corregir el plan |
-| `sdd-apply` | Implementar + tests (`#test`, gate DB, architecture) |
-| `sdd-verify` | ¿cumple specs/tasks/DoD/architecture? |
-| `sdd-review` | Review + secure-review si critical + **git ask** |
-| `sdd-secure-review` | Auditoría L1/L2/L3 en changes críticos |
-| `sdd-sync` | Specs canónicas |
-| `sdd-archive` | Cerrar change |
+| `sdd-update` | Fix the plan |
+| `sdd-apply` | Implement + tests (`#test`, DB gate, architecture) |
+| `sdd-verify` | Specs/tasks/DoD/architecture met? |
+| `sdd-review` | Review + secure-review if critical + **git ask** |
+| `sdd-secure-review` | L1/L2/L3 audit on critical changes |
+| `sdd-sync` | Canonical specs |
+| `sdd-archive` | Close the change |
 
-Cross-stack: change en **back** (contrato) → luego **front**. Docs: `openspec/` es la verdad; no duplicar manuales (`docs-policy.md`).
+Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; no duplicate manuals (`docs-policy.md`).
 
-## Políticas
+## Policies
 
-- **pnpm** en proyectos nuevos. Legacy: detectar lockfile, no forzar.
-- **Hosts:** Cursor / Antigravity / Claude Code / OpenCode — preguntar y bootstrap `--hosts`.
-- **Arquitectura:** `openspec/architecture.md` (agent_hosts → deploy → stack → perfil S/M/L). cPanel → sesgo Laravel; mobile → Flutter; composición modular.
-- **DB:** default no migraciones/updates directos. Pregunta (1) no / (2) local / (3) remoto.
-- **Critical security:** superficies críticas → `sdd-secure-review` antes del Git gate.
-- **Git:** al terminar change completo+testeado (en `sdd-review`), pregunta (0) nada / (1) commit / (2) push / (3) PR.
-- **Gitignore host:** bootstrap añade `.agents/` + `.claude/` + `agent-sdd/`. **No** ignora `openspec/`.
-- **Gitignore del kit:** `.agents/.gitignore` excluye dogfood (`openspec/`, plans/specs, rules locales).
-- Artefactos de producto en `openspec/` (forma OpenSpec, **sin** CLI OpenSpec).
+- **pnpm** on greenfield. Legacy: detect lockfile, do not force.
+- **Hosts:** Cursor / Antigravity / Claude Code / OpenCode — ask + bootstrap `--hosts`.
+- **Architecture:** `openspec/architecture.md` (agent_hosts → deploy → stack → profile S/M/L). cPanel → Laravel bias; mobile → Flutter; modular composition.
+- **DB:** default no direct migrations/updates. Ask (1) no / (2) local / (3) remote.
+- **Critical security:** critical surfaces → `sdd-secure-review` before Git gate.
+- **Git:** after complete+tested change (in `sdd-review`), ask (0) nothing / (1) commit / (2) push / (3) PR.
+- **Host gitignore:** bootstrap adds `.agents/` + `.claude/` + `agent-sdd/`. **Does not** ignore `openspec/`.
+- **Kit gitignore:** excludes local dogfood (`openspec/`, plans/specs, local rules).
+- Product artifacts under `openspec/` (OpenSpec shape, **no** OpenSpec CLI).
 
 ## Tooling (hooks)
 
-Detalle en `skills/_shared/hooks.md`:
+Details in `skills/_shared/hooks.md`:
 
-| Tool | Rol |
+| Tool | Role |
 | --- | --- |
-| Engram | Memoria entre sesiones |
-| graphify (code-only) | Mapa del código; **`graphify update .` al completar cada change** en el chat |
-| RTK | Menos ruido en shell |
-| Caveman | Chat corto |
-| **Context7** | Docs oficiales/actuales al codear APIs de frameworks/libs |
-| autoskills | Skills de stack al bootstrap |
+| Engram | Cross-session memory |
+| graphify (code-only) | Code map; **`graphify update .` after each completed change** |
+| RTK | Less shell noise |
+| Caveman | Short chat |
+| **Context7** | Official/current framework API docs while coding |
+| autoskills | Stack skills at bootstrap |
 
-Calidad: `_shared/engineering.md` + `docs-policy.md` (specs ≠ manuales redundantes).
+Quality: `_shared/engineering.md` + `docs-policy.md` (specs ≠ redundant manuals).
 
-No se instalan en el kit; deben estar en tu máquina / MCP. Si Context7 pide auth en Cursor, conéctalo para que `sdd-apply` no caiga solo al fallback.
+These are not installed by the kit; they must exist on your machine / MCP. If Context7 needs auth in Cursor, connect it so `sdd-apply` does not rely only on URL fallback.
 
 ## Troubleshooting
 
-- **autoskills falla:** el copy de `sdd-*` igual quedó. `npx autoskills -a cursor` (Node ≥ 22.6).
-- **Skills no aparecen:** abre el proyecto donde corriste bootstrap (raíz con `.agents/skills/`).
-- **Context7 no responde:** Settings → MCP → autenticar Context7; el kit usará docs oficiales por URL como fallback.
-- **Actualizar kit en un proyecto:** vuelve a correr `./bootstrap.sh /path/al/proyecto --skip-autoskills`.
-- **Smoke del kit:** `./scripts/smoke-kit.sh` → debe imprimir `SMOKE_OK`.
+- **autoskills fails:** `sdd-*` copy still landed. `npx autoskills -a cursor` (Node ≥ 22.6).
+- **Skills missing:** open the project where you ran bootstrap (root with `.agents/skills/`). Claude Code: also `.claude/skills/` after bootstrap with `--hosts` including `claude-code`.
+- **Context7 silent:** Settings → MCP → auth Context7; kit falls back to official doc URLs.
+- **Update kit in a project:** re-run `./bootstrap.sh /path/to/project --skip-autoskills --hosts=…`.
+- **Kit smoke:** `./scripts/smoke-kit.sh` → must print `SMOKE_OK`.

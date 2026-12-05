@@ -97,13 +97,13 @@ ask_hosts() {
   fi
   if [[ -t 0 ]]; then
     echo ""
-    echo "¿Qué agentes usarás en este proyecto?"
+    echo "Which agents will you use on this project?"
     echo "  (1) Cursor"
     echo "  (2) Antigravity"
     echo "  (3) Claude Code"
     echo "  (4) OpenCode"
-    echo "  (5) Todos"
-    echo "  (coma-separado, ej: 1,3 o cursor,claude-code)"
+    echo "  (5) All"
+    echo "  (comma-separated, e.g. 1,3 or cursor,claude-code)"
     read -r -p "> " ans || ans="5"
     [[ -z "$ans" ]] && ans="5"
     normalize_hosts "$ans"

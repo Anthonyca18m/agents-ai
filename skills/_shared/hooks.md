@@ -6,6 +6,13 @@ Also read **`engineering.md`** (same folder) for **security**, **repo style**, t
 
 Also read **`docs-policy.md`** so specs are not duplicated into manuals.
 
+## Language (tokens + UX)
+
+- **Kit files** (skills, hooks, templates, AGENTS/CLAUDE/GEMINI): written in **English** to reduce tokens.
+- **Skill / command names** stay as-is: `sdd-guide`, `sdd-secure-review`, etc. Do not rename.
+- **Chat with the user:** mirror the language they use from the start of the conversation (Spanish or English). Translate gate questions below into that language when asking.
+- **Host product artifacts** (`openspec/` in the app repo): prefer the project/team language.
+
 ## Engram
 
 - At start of explore / propose / onboard / guide: call `mem_context` and `mem_search` for the project topic.
@@ -35,7 +42,7 @@ Also read **`docs-policy.md`** so specs are not duplicated into manuals.
 
 ## Caveman
 
-- Keep **chat** short: answer first, little filler.
+- Keep **chat** short: answer first, little filler (in the user's language).
 - Keep **artifacts** (proposal, specs, tasks, design) clear and complete — not caveman grammar.
 - Never shorten code, paths, commands, or error strings incorrectly.
 
@@ -60,7 +67,7 @@ Ask which host(s) the user will use — see `host-agents.md`. Same SDD cycle; on
 - Bootstrap: `--hosts=…` or interactive prompt. Re-run after kit updates so Claude’s `.claude/skills` stays synced.
 - Do not maintain different SDD workflows per host — only adapters change.
 
-## Context7 (docs oficiales / APIs actuales)
+## Context7 (official docs / current APIs)
 
 Use **before** writing or changing code that depends on a framework or library API (React, Next, Vue, Laravel, Prisma, Express, Tailwind, etc.). Do **not** rely on training memory for current APIs when Context7 is available.
 
@@ -75,34 +82,35 @@ Use **before** writing or changing code that depends on a framework or library A
 
 ## DB gate
 
-Before migrations, seeds, `db push`, `DROP`/`TRUNCATE`, bulk `UPDATE`/`DELETE`, or ORM commands that mutate a live DB, ask once per session (unless answered):
+Before migrations, seeds, `db push`, `DROP`/`TRUNCATE`, bulk `UPDATE`/`DELETE`, or ORM commands that mutate a live DB, ask once per session (unless answered). **Ask in the user's language**; English meaning:
 
-> ¿Permites escrituras directas a la DB en esta sesión (migraciones / updates / deletes)?  
-> (1) No — solo generar archivos/SQL, yo aplico a mano  
-> (2) Sí, solo local / docker  
-> (3) Sí, también remoto/servidor (peligroso)
+> Allow direct DB writes this session (migrations / updates / deletes)?  
+> (1) No — generate files/SQL only; I apply them myself  
+> (2) Yes, local / docker only  
+> (3) Yes, including remote/server (dangerous)
 
 - Default if unclear or unanswered: **(1) No**.
 - Never assume `.env` host is local; remote/cloud URLs reinforce default No.
-- Standing project policy (“nunca tocar DB remota”) → save with Engram.
+- Standing project policy (“never touch remote DB”) → save with Engram.
 - Tag DB-touching tasks with `#db` in `tasks.md`.
 
 ## gitignore
 
-### Host project (empresa / app donde instalas el kit)
+### Host project (company / app where you install the kit)
 
 - **Ignore the kit**, never nest `agent-sdd` as a git submodule of the client repo:
   - `.agents/`
+  - `.claude/`
   - `agent-sdd/`
 - **Do not ignore** `openspec/` by default — product specs/changes may be committed.
 - Snippet: `templates/gitignore-snippets/host-project-sdd.gitignore`
 - Propose **additive** diffs; apply kit-ignore lines on bootstrap (safe/required). Other stack lines: confirm with user.
 - If secrets appear tracked: warn; suggest `git rm --cached` (no force-push unless asked).
 
-### Kit repo itself (`.agents` / future `agent-sdd`)
+### Kit repo itself (`.agents` / `agents-ai` / future `agent-sdd`)
 
 - Has its own `.gitignore`: ignore local dogfood `openspec/`, plans/specs dumps, `.cursor/rules`, env, tooling noise.
-- Source of the kit (skills, templates, bootstrap, README) is what gets versioned in `agent-sdd`.
+- Source of the kit (skills, templates, bootstrap, README) is what gets versioned.
 
 ## Cross-repo (back ↔ front)
 
@@ -117,31 +125,31 @@ When change is critical (`security-critical.md` / proposal flag): `sdd-review` r
 
 ## Architecture
 
-Prefer `openspec/architecture.md` (deploy → stack → profile S/M/L). Greenfield: set during `sdd-new-project` before first apply.
+Prefer `openspec/architecture.md` (deploy → stack → profile S/M/L). Greenfield: set during `sdd-new-project` before first apply. Ask **agent hosts** first — see `host-agents.md`.
 
 ## Git gate (commit / push / PR)
 
 **When:** only after a change is **complete and tested** (verify DoD + review ready) — typically at end of **`sdd-review`**, or when user says the feature/module is done.
 
-**Ask once:**
+**Ask once** (in the user's language); English meaning:
 
-> Cambio completo y testeado. ¿Git?  
-> (0) Nada  
+> Change complete and tested. Git?  
+> (0) Nothing  
 > (1) Commit  
 > (2) Commit + push  
-> (3) Commit + push + abrir PR  
-> (4) Solo listar fixes / no git
+> (3) Commit + push + open PR  
+> (4) Only list fixes / no git
 
-- Default if unclear: **(0) Nada**.
+- Default if unclear: **(0) Nothing**.
 - Never commit/push/PR mid-apply unless the user explicitly asks in that moment.
 - Never `--no-verify`, force-push, or amend pushed commits unless user explicitly requests.
 - Follow the host repo’s commit style when (1)–(3).
 
 ## Ship (deploy) — light checklist
 
-Ask only if the change implies deploy / migration on a shared environment (after git gate or instead if already merged):
+Ask only if the change implies deploy / migration on a shared environment (after git gate or instead if already merged). English meaning:
 
-> ¿Ship? (1) No / solo local (2) Checklist staging (3) Prod — peligroso  
+> Ship? (1) No / local only (2) Staging checklist (3) Prod — dangerous
 
 Staging/prod: confirm migrations under DB policy, rollback note from proposal, feature flag if any. **Never deploy silently.**
 
