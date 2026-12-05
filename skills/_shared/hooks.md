@@ -6,6 +6,8 @@ Also read **`engineering.md`** (same folder) for **security**, **repo style**, t
 
 Also read **`docs-policy.md`** so specs are not duplicated into manuals.
 
+Also read **`instruction-files.md`** for whether `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` are committed or private.
+
 ## Language (tokens + UX)
 
 - **Kit files** (skills, hooks, templates, AGENTS/CLAUDE/GEMINI): written in **English** to reduce tokens.
@@ -158,3 +160,7 @@ Staging/prod: confirm migrations under DB policy, rollback note from proposal, f
 - Prefer `#test` tasks in `tasks.md` when the area is testable.
 - Apply implements code **and** tests; DoD requires tests pass (or user waive) before review/git gate.
 - If the repo has no test harness: note “no test runner” once; do not invent a heavy framework without user OK.
+
+## Learn-on-archive
+
+After a successful `sdd-archive`, run **`sdd-learn`** (1–3 Engram patterns) unless the user skips. Do not bloat memory with full diffs.

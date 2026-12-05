@@ -11,11 +11,17 @@ req=(
   templates/architecture/architecture.md
   templates/architecture/snippets/laravel-s.md
   templates/architecture/snippets/nest-s.md
+  templates/architecture/snippets/spring-s.md
+  templates/architecture/snippets/go-s.md
   templates/architecture/snippets/react-feature.md
+  templates/architecture/snippets/vue-feature.md
+  templates/architecture/snippets/angular-feature.md
   templates/architecture/snippets/flutter-feature.md
   templates/project-root/CLAUDE.md
   templates/project-root/AGENTS.md
   templates/project-root/GEMINI.md
+  skills/sdd-learn/SKILL.md
+  skills/_shared/instruction-files.md
 )
 for f in "${req[@]}"; do
   if [[ ! -f "$f" ]]; then echo "MISSING $f"; fail=1; fi
@@ -26,6 +32,8 @@ grep -q 'Criticality' templates/artifacts/proposal.md || { echo "proposal missin
 grep -q 'Critical security gate' skills/_shared/hooks.md || { echo "hooks missing critical gate"; fail=1; }
 grep -q 'Host agents' skills/_shared/hooks.md || { echo "hooks missing host agents"; fail=1; }
 grep -q 'Language (tokens' skills/_shared/hooks.md || { echo "hooks missing language policy"; fail=1; }
+grep -q 'Learn-on-archive' skills/_shared/hooks.md || { echo "hooks missing learn-on-archive"; fail=1; }
+grep -q 'sdd-learn' skills/sdd-archive/SKILL.md || { echo "archive missing sdd-learn"; fail=1; }
 grep -q 'sdd-guide' skills/sdd-guide/SKILL.md || { echo "sdd-guide name changed"; fail=1; }
 grep -q -- '--hosts' bootstrap.sh || { echo "bootstrap missing --hosts"; fail=1; }
 grep -q '\.claude/' templates/gitignore-snippets/host-project-sdd.gitignore || { echo "gitignore missing .claude/"; fail=1; }

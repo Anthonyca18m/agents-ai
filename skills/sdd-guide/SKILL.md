@@ -19,7 +19,7 @@ Works in **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (see `ho
 ```text
 new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
-  → review (+ secure-review if critical) (+ git ask) → sync → archive
+  → review (+ secure-review if critical) (+ git ask) → sync → archive (+ learn)
   → (cross-repo sibling?) → (ship ask if needed)
 ```
 
@@ -33,7 +33,7 @@ new-project → onboard → explore → propose → (update)
 6. Tasks done, not verified → **verify**
 7. Verified, not reviewed → **`sdd-review`** (auto **`sdd-secure-review`** when critical; then DoD + **Git gate** when complete+tested)
 8. Reviewed, deltas not in `openspec/specs/` → **sync**
-9. Synced → **archive**; then ask cross-repo front/back if needed; ship ask if deploy implied
+9. Synced → **archive** (+ **`sdd-learn`** 1–3 patterns); then ask cross-repo front/back if needed; ship ask if deploy implied
 
 Mark the **current** step when you reply.
 

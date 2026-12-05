@@ -35,12 +35,14 @@ Warn if user picks a stack incompatible with deploy (e.g. Nest on raw cPanel).
 
 ## Industry maps (summary)
 
-- Laravel S: FormRequest, Controller, Service, Repository, Eloquent, API Resource
-- Nest S: Module, Controller, Service, Repository/ORM, DTO
-- Spring: Controller, Service, Repository, Entity/DTO
-- Go: internal/\<feature\>/ handler → service → store
-- React/Vue/Angular: features/\<name\>/ + shared UI
-- Flutter: features/ + reusable widgets; one state approach per project
+- Laravel S: FormRequest, Controller, Service, Repository, Eloquent, API Resource → `snippets/laravel-s.md`
+- Nest S: Module, Controller, Service, Repository/ORM, DTO → `snippets/nest-s.md`
+- Spring S: Controller, Service, Repository, Entity/DTO → `snippets/spring-s.md`
+- Go S: internal/\<feature\>/ handler → service → store → `snippets/go-s.md`
+- React: features/\<name\>/ + shared UI → `snippets/react-feature.md`
+- Vue: features + composables → `snippets/vue-feature.md`
+- Angular: features + services → `snippets/angular-feature.md`
+- Flutter: features/ + widgets → `snippets/flutter-feature.md`
 
 ## Persistence
 

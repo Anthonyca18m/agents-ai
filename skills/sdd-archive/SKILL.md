@@ -1,8 +1,9 @@
 ---
 name: sdd-archive
 description: >-
-  Move a finished change into openspec/changes/archive/ and record outcome in
-  Engram. Use when archiving a completed change after sync.
+  Move a finished change into openspec/changes/archive/, record outcome in
+  Engram, then run a light learn pass (1–3 patterns). Use when archiving a
+  completed change after sync.
 ---
 
 # sdd-archive
@@ -15,9 +16,10 @@ Read `../_shared/hooks.md`.
 2. Prefer sync already done; if not, warn and offer `/sdd-sync` first.
 3. Ensure **graphify code-only** is current (`graphify update .` if not refreshed this session after apply/verify).
 4. Move `openspec/changes/<id>/` → `openspec/changes/archive/YYYY-MM-DD-<id>/`.
-5. Engram `mem_save`: what shipped, where, lessons.
-6. Confirm path. If API/`#breaking`: ask to open sibling **front** (or back) change. Ship ask only if deploy implied (hooks).
-7. Suggest next explore/propose via `/sdd-guide` (fresh graph). Git already handled in review — do not re-commit unless user asks.
+5. Engram `mem_save`: what shipped, where, outcome.
+6. **Learn-on-archive:** follow `/sdd-learn` (1–3 patterns) unless user says skip.
+7. Confirm path. If API/`#breaking`: ask to open sibling **front** (or back) change. Ship ask only if deploy implied (hooks).
+8. Suggest next explore/propose via `/sdd-guide` (fresh graph). Git already handled in review — do not re-commit unless user asks.
 
 ## Rules
 

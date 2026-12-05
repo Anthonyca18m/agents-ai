@@ -40,7 +40,8 @@ Works on **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (seed th
 4. **Scaffold minimally** (with user OK before writes):
    - From `.agents/templates/new-project/`: `package.json` (`packageManager: pnpm@…`) + `.npmrc` if Node
    - Ensure `openspec/` + instruction files for chosen hosts (`AGENTS.md`, and `GEMINI.md` / `CLAUDE.md` as needed) + host gitignore (`.agents/` + `.claude/` + `agent-sdd/`)
-   - Copy `.agents/templates/architecture/architecture.md` → `openspec/architecture.md`, fill **agent_hosts**, deploy/shape/stack/profile; append matching snippet (`laravel-s`, `nest-s`, `react-feature`, `flutter-feature`)
+   - Copy `.agents/templates/architecture/architecture.md` → `openspec/architecture.md`, fill **agent_hosts**, deploy/shape/stack/profile; append matching snippet (`laravel-s`, `nest-s`, `spring-s`, `go-s`, `react-feature`, `vue-feature`, `angular-feature`, `flutter-feature`)
+   - Ask instruction-file policy (`instruction-files.md`): commit AGENTS/CLAUDE/GEMINI vs gitignore (company default ask; personal default commit)
    - `git init` only if user wants and folder has no `.git`
 5. **DB policy** — ask standing preference (default: no direct writes).
 6. **`.gitignore`** — propose stack + host-project-sdd snippets; apply with OK.

@@ -73,7 +73,7 @@ Seeds **`AGENTS.md`**, and **`GEMINI.md` / `CLAUDE.md`** as needed, plus `.agent
 ```text
 new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
-  → review (+ secure-review if critical) (+ git?) → sync → archive
+  → review (+ secure-review if critical) (+ git?) → sync → archive (+ learn)
   → (sibling front/back?) → (ship?)
 ```
 
@@ -91,6 +91,7 @@ new-project → onboard → explore → propose → (update)
 | `sdd-secure-review` | L1/L2/L3 audit on critical changes |
 | `sdd-sync` | Canonical specs |
 | `sdd-archive` | Close the change |
+| `sdd-learn` | 1–3 patterns to Engram after archive |
 
 Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; no duplicate manuals (`docs-policy.md`).
 
@@ -98,7 +99,8 @@ Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/`
 
 - **pnpm** on greenfield. Legacy: detect lockfile, do not force.
 - **Hosts:** Cursor / Antigravity / Claude Code / OpenCode — ask + bootstrap `--hosts`.
-- **Architecture:** `openspec/architecture.md` (agent_hosts → deploy → stack → profile S/M/L). cPanel → Laravel bias; mobile → Flutter; modular composition.
+- **Instruction files:** commit `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` by default; on company repos ask private vs commit (`instruction-files.md`).
+- **Architecture:** `openspec/architecture.md` (agent_hosts → deploy → stack → profile S/M/L). Snippets: Laravel/Nest/Spring/Go + React/Vue/Angular/Flutter. cPanel → Laravel bias; mobile → Flutter.
 - **DB:** default no direct migrations/updates. Ask (1) no / (2) local / (3) remote.
 - **Critical security:** critical surfaces → `sdd-secure-review` before Git gate.
 - **Git:** after complete+tested change (in `sdd-review`), ask (0) nothing / (1) commit / (2) push / (3) PR.

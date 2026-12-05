@@ -33,6 +33,7 @@ Read `../_shared/hooks.md`, `../_shared/architecture-profiles.md`, and `../_shar
 7. **`.gitignore`**
    - Ensure host ignores kit trees: `.agents/` + `.claude/` + `agent-sdd/` (bootstrap usually already did this)
    - Do **not** add `openspec/` to ignore unless the user asks
+   - **Instruction files:** follow `instruction-files.md` — ask commit vs private for `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` on company repos; personal default = commit
    - Build additive proposal from `templates/gitignore-snippets/` (`host-project-sdd` + `base` + stack)
    - Show diff of **new lines only**; kit-ignore lines may already be present; other lines apply **after user OK**
    - Confirm kit folder has `.agents/.gitignore` (specs/plans/rules dogfood stay out of kit git)
