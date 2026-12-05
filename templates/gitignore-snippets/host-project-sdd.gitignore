@@ -1,8 +1,11 @@
-# SDD agent kit — local only (do not nest agent-sdd / .agents into this git repo)
+# SDD agent kit — local only (do not nest kit skill trees into this git repo)
 .agents/
+.claude/
 agent-sdd/
 
-# Optional: uncomment if you also keep AGENTS.md private
+# Optional: uncomment if you also keep instruction files private
 # AGENTS.md
+# CLAUDE.md
+# GEMINI.md
 
 # openspec/ is intentionally NOT ignored — commit product specs/changes when useful

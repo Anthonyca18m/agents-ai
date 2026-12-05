@@ -44,13 +44,21 @@ Also read **`docs-policy.md`** so specs are not duplicated into manuals.
 - **Greenfield:** use pnpm only (`packageManager` field, `corepack enable`). No new `package-lock.json` / `yarn.lock`.
 - **Legacy:** detect lockfile; respect it. Advise migration to pnpm; never force without user OK.
 
-## IDEs: Cursor vs Antigravity
+## Host agents (Cursor / Antigravity / Claude Code / OpenCode)
 
-- **Same kit files:** `.agents/skills/sdd-*`, `AGENTS.md`, `openspec/`.
-- **Antigravity also loads:** `GEMINI.md`, `.agents/rules/*.md` (seeded by bootstrap).
+Ask which host(s) the user will use — see `host-agents.md`. Same SDD cycle; only seed paths differ.
+
+| Host | Instructions | Skills |
+| --- | --- | --- |
+| Cursor | `AGENTS.md` | `.agents/skills/` |
+| Antigravity | `GEMINI.md` + `AGENTS.md` | `.agents/skills/` + `.agents/rules/` |
+| Claude Code | `CLAUDE.md` | `.claude/skills/` (copy synced by bootstrap) |
+| OpenCode | `AGENTS.md` | `.agents/skills/` (native compat) |
+
 - **Cursor:** heavier MCP (Context7, Engram) — prefer for company / precise API work.
-- **Antigravity:** prefer for personal projects or long sessions when Cursor token burn is high — same SDD cycle (`sdd-guide`).
-- Do not maintain two different workflows; only the IDE host changes.
+- **Antigravity:** long personal sessions / token save.
+- Bootstrap: `--hosts=…` or interactive prompt. Re-run after kit updates so Claude’s `.claude/skills` stays synced.
+- Do not maintain different SDD workflows per host — only adapters change.
 
 ## Context7 (docs oficiales / APIs actuales)
 

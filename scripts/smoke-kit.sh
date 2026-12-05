@@ -6,20 +6,27 @@ fail=0
 req=(
   skills/_shared/architecture-profiles.md
   skills/_shared/security-critical.md
+  skills/_shared/host-agents.md
   skills/sdd-secure-review/SKILL.md
   templates/architecture/architecture.md
   templates/architecture/snippets/laravel-s.md
   templates/architecture/snippets/nest-s.md
   templates/architecture/snippets/react-feature.md
   templates/architecture/snippets/flutter-feature.md
+  templates/project-root/CLAUDE.md
+  templates/project-root/AGENTS.md
+  templates/project-root/GEMINI.md
 )
 for f in "${req[@]}"; do
   if [[ ! -f "$f" ]]; then echo "MISSING $f"; fail=1; fi
 done
 grep -q 'sdd-secure-review' skills/sdd-review/SKILL.md || { echo "review missing secure-review"; fail=1; }
-grep -q 'deploy' skills/sdd-new-project/SKILL.md || { echo "new-project missing deploy-first"; fail=1; }
+grep -q 'Agent hosts' skills/sdd-new-project/SKILL.md || { echo "new-project missing agent hosts"; fail=1; }
 grep -q 'Criticality' templates/artifacts/proposal.md || { echo "proposal missing Criticality"; fail=1; }
 grep -q 'Critical security gate' skills/_shared/hooks.md || { echo "hooks missing critical gate"; fail=1; }
+grep -q 'Host agents' skills/_shared/hooks.md || { echo "hooks missing host agents"; fail=1; }
+grep -q -- '--hosts' bootstrap.sh || { echo "bootstrap missing --hosts"; fail=1; }
+grep -q '\.claude/' templates/gitignore-snippets/host-project-sdd.gitignore || { echo "gitignore missing .claude/"; fail=1; }
 bash -n bootstrap.sh || fail=1
 if [[ "$fail" -ne 0 ]]; then echo SMOKE_FAIL; exit 1; fi
 echo SMOKE_OK

@@ -1,0 +1,28 @@
+# Claude Code — SDD project instructions
+
+This project uses the **SDD agent kit** (OpenSpec-shaped).  
+Skills: `.claude/skills/sdd-*` (synced from `.agents/skills/` via bootstrap).  
+Also see `AGENTS.md` (same policies for Cursor / OpenCode).
+
+## Default workflow
+
+1. Prefer **`sdd-guide`** (or `/sdd-guide`) — apply → verify → review (secure-review if critical) → sync → archive.
+2. Empty / new app → **`sdd-new-project`** (ask **agent hosts**, then deploy/runtime → stack → `openspec/architecture.md`).
+3. Existing repo → **`sdd-onboard`** after bootstrap.
+4. Read `.claude/skills/_shared/hooks.md`, `engineering.md`, `architecture-profiles.md`, `security-critical.md`, `host-agents.md`.
+
+## Hard rules
+
+- **pnpm** on greenfield; legacy: respect lockfile.
+- **Deploy → stack:** cPanel/shared → Laravel bias; **mobile → Flutter**; else industry shortlist.
+- **Architecture:** `openspec/architecture.md` profile S/M/L; thin controllers; compose modules/components.
+- **DB gate:** (1) generate-only (2) local/docker (3) remote — default (1).
+- **Critical:** `sdd-secure-review` before Git gate when critical.
+- **Git gate:** ask before commit/push/PR after complete+tested. Default: nothing.
+- Host ignores `.agents/`, `.claude/` (skill copies), `agent-sdd/`. Commit `openspec/` when useful.
+- Prefer project patterns + official docs over inventing APIs.
+
+## Artifact templates
+
+`.agents/templates/artifacts/` → `openspec/changes/<id>/`  
+Architecture seeds: `.agents/templates/architecture/`

@@ -4,13 +4,13 @@ This file mirrors project SDD rules for **Google Antigravity** (and Gemini tooli
 Cursor users: see `AGENTS.md` (same policies).
 
 Skills: `.agents/skills/sdd-*`  
-Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-profiles.md` + `security-critical.md` (security, style, DoD, structure)
+Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-profiles.md` + `security-critical.md` + `host-agents.md`
 
 ## Default workflow
 
 1. Prefer **`sdd-guide`** — cycle: … → apply → verify → **review** (secure-review if critical; git ask) → sync → archive.
-2. New empty project → **`sdd-new-project`** first (deploy/runtime → stack → `openspec/architecture.md`).
-3. Existing company repo → **`sdd-onboard`** after bootstrap (ensure architecture.md).
+2. New empty project → **`sdd-new-project`** first (**agent hosts** → deploy/runtime → stack → `openspec/architecture.md`).
+3. Existing company repo → **`sdd-onboard`** after bootstrap (ensure architecture.md + hosts).
 
 ## Hard rules
 
@@ -25,6 +25,6 @@ Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-pro
 - **Engineering / docs-policy:** security, tests, DoD; specs are truth — no redundant manuals.
 - Specs under **`openspec/`** in **this** project only; back then front for APIs.
 
-## IDE note
+## Host note
 
-Use **Antigravity** for long personal sessions / token savings; **Cursor** when you need Cursor MCP (Context7, Engram) or heavier company workflows. Same kit files work in both.
+Antigravity for long personal sessions / token savings; **Cursor** for MCP-heavy company work; **Claude Code** / **OpenCode** also supported via bootstrap `--hosts`. Same SDD cycle.

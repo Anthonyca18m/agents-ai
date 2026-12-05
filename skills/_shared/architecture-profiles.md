@@ -4,7 +4,8 @@ Read during **new-project**, **onboard**, **propose**, **apply**, **verify**.
 
 ## Interview order
 
-1. Deploy / runtime target first: `cpanel-shared` | `vps-docker` | `cloud-paas` | `local-only` | `mobile-stores` | `unknown`
+0. **Agent hosts** first (multi-select): Cursor | Antigravity | Claude Code | OpenCode | all — see `host-agents.md`
+1. Deploy / runtime target: `cpanel-shared` | `vps-docker` | `cloud-paas` | `local-only` | `mobile-stores` | `unknown`
 2. Product shape: back | front | fullstack-monolith | mobile | separate-repos
 3. Propose 1 default stack + 1 alternative (tradeoffs); user confirms
 4. Profile: S (default) | M | L

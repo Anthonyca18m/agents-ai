@@ -2,13 +2,16 @@
 
 This project uses the **SDD agent kit** (OpenSpec-shaped). Skills live in `.agents/skills/sdd-*`.
 
-**IDEs:** Same files work in **Cursor** and **Google Antigravity**. Prefer Cursor for company / MCP-heavy work (Context7, Engram); Antigravity for personal or long sessions when Cursor token use is high. Antigravity also reads `GEMINI.md` and `.agents/rules/`.
+**Hosts:** Ask which agent(s) you use — **Cursor**, **Antigravity**, **Claude Code**, **OpenCode** (see `_shared/host-agents.md`).  
+- Cursor / OpenCode: this `AGENTS.md` + `.agents/skills/`  
+- Antigravity: also `GEMINI.md` + `.agents/rules/`  
+- Claude Code: `CLAUDE.md` + `.claude/skills/` (bootstrap sync)
 
 ## Default workflow
 
 1. Prefer **`sdd-guide`** — cycle includes apply → verify → **review** (secure-review if critical, then git ask) → sync → archive.
-2. Empty / new app → **`sdd-new-project`** (deploy/runtime first → stack → `openspec/architecture.md`). Existing repo → **`sdd-onboard`**.
-3. Read `_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`.
+2. Empty / new app → **`sdd-new-project`** (**agent hosts** first, then deploy/runtime → stack → `openspec/architecture.md`). Existing repo → **`sdd-onboard`**.
+3. Read `_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `host-agents.md`.
 4. Specs under **`openspec/`** (this repo only; back and front are separate). Structure truth: **`openspec/architecture.md`**.
 
 ## Hard rules
@@ -19,8 +22,8 @@ This project uses the **SDD agent kit** (OpenSpec-shaped). Skills live in `.agen
 - **DB gate:** (1) generate-only (2) local/docker (3) remote — default (1).
 - **Critical security:** critical surfaces → `sdd-secure-review` before Git gate (`sdd-review`).
 - **Git gate:** ask commit/push/PR only when change is **complete and tested** (usually `sdd-review`). Default = do nothing.
-- **`.gitignore`:** additive diffs; apply with user OK. Host ignores `.agents/` + `agent-sdd/`.
-- **Context7** before framework APIs (or official docs fallback).
+- **`.gitignore`:** additive diffs; apply with user OK. Host ignores `.agents/` + `.claude/` + `agent-sdd/`.
+- **Context7** before framework APIs when on Cursor (or official docs fallback).
 - **Engineering:** security, repo style, `#test`, DoD. **Docs:** specs are truth — no duplicate manuals (`docs-policy.md`).
 - Cross-repo: contract on back first, then front.
 - Do not invent Speckit layout unless `.specify/` already exists.

@@ -24,16 +24,24 @@ Ver [EXTRACT.md](EXTRACT.md).
 
 **No es Speckit.** El curso de canchas sigue en `my-project/` con `speckit-*`.
 
-## Cursor vs Antigravity
+## Hosts (Cursor / Antigravity / Claude Code / OpenCode)
 
-Mismo kit en ambos (Antigravity también lee `GEMINI.md` + `.agents/rules/`).
+Pregunta **qué agentes usarás** y siembra solo lo necesario (`--hosts` o prompt interactivo).
 
-| IDE | Cuándo |
-| --- | --- |
-| **Cursor** | Empresa, MCP (Context7, Engram), trabajo “preciso” |
-| **Antigravity** | Personal, sesiones largas, cuando Cursor quema muchos tokens |
+| Host | Instructions | Skills |
+| --- | --- | --- |
+| **Cursor** | `AGENTS.md` | `.agents/skills/` |
+| **Antigravity** | `GEMINI.md` + `AGENTS.md` | `.agents/skills/` + `.agents/rules/` |
+| **Claude Code** | `CLAUDE.md` | `.claude/skills/` (copia sync desde `.agents/skills`) |
+| **OpenCode** | `AGENTS.md` | `.agents/skills/` (compat nativo) |
 
-Abre la **misma carpeta de proyecto** en el IDE que toque ese día.
+```bash
+./bootstrap.sh /ruta/proyecto --skip-autoskills --hosts=cursor,claude-code
+./bootstrap.sh /ruta/proyecto --hosts=all
+# TTY sin --hosts → pregunta (1)–(5)
+```
+
+Mismo ciclo SDD en todos. Detalle: `skills/_shared/host-agents.md`.
 
 ## Empezar un proyecto nuevo
 
@@ -43,7 +51,7 @@ mkdir -p ~/projects/mi-app && cd ~/projects/mi-app
 /path/to/agent-sdd/bootstrap.sh . --skip-autoskills   # o con autoskills
 ```
 
-Abre la carpeta en **Cursor o Antigravity** y di: **“nuevo proyecto”** / usa **`sdd-new-project`** (pregunta **deploy/runtime primero** → stack → escribe `openspec/architecture.md`) → luego **`sdd-guide`** para la primera feature.
+Abre la carpeta en el host elegido y di: **“nuevo proyecto”** / usa **`sdd-new-project`** (pregunta **agent hosts** → **deploy/runtime** → stack → escribe `openspec/architecture.md`) → luego **`sdd-guide`**.
 
 Empresa (repo ya existe): `bootstrap.sh .` → **`sdd-onboard`** (incluye architecture si falta) → **`sdd-guide`**.
 
@@ -91,11 +99,12 @@ Cross-stack: change en **back** (contrato) → luego **front**. Docs: `openspec/
 ## Políticas
 
 - **pnpm** en proyectos nuevos. Legacy: detectar lockfile, no forzar.
-- **Arquitectura:** `openspec/architecture.md` (deploy → stack → perfil S/M/L). cPanel → sesgo Laravel; mobile → Flutter; composición modular.
+- **Hosts:** Cursor / Antigravity / Claude Code / OpenCode — preguntar y bootstrap `--hosts`.
+- **Arquitectura:** `openspec/architecture.md` (agent_hosts → deploy → stack → perfil S/M/L). cPanel → sesgo Laravel; mobile → Flutter; composición modular.
 - **DB:** default no migraciones/updates directos. Pregunta (1) no / (2) local / (3) remoto.
 - **Critical security:** superficies críticas → `sdd-secure-review` antes del Git gate.
 - **Git:** al terminar change completo+testeado (en `sdd-review`), pregunta (0) nada / (1) commit / (2) push / (3) PR.
-- **Gitignore host:** bootstrap añade `.agents/` + `agent-sdd/`. **No** ignora `openspec/`.
+- **Gitignore host:** bootstrap añade `.agents/` + `.claude/` + `agent-sdd/`. **No** ignora `openspec/`.
 - **Gitignore del kit:** `.agents/.gitignore` excluye dogfood (`openspec/`, plans/specs, rules locales).
 - Artefactos de producto en `openspec/` (forma OpenSpec, **sin** CLI OpenSpec).
 

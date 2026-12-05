@@ -10,7 +10,8 @@ description: >-
 
 # sdd-new-project
 
-Read `../_shared/hooks.md` and `../_shared/architecture-profiles.md`. Works in **Cursor** and **Antigravity** (same `.agents/skills` + `AGENTS.md` / `GEMINI.md`).
+Read `../_shared/hooks.md`, `../_shared/architecture-profiles.md`, and `../_shared/host-agents.md`.  
+Works on **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (seed the host(s) the user picks).
 
 ## When
 
@@ -19,12 +20,15 @@ Read `../_shared/hooks.md` and `../_shared/architecture-profiles.md`. Works in *
 
 ## Steps
 
-1. **Confirm IDE** (optional one question): Cursor (default / company / Context7) vs Antigravity (lighter / personal / long sessions). Record preference in Engram if standing.
+1. **Agent hosts (required first)** — ask which they will use (multi-select OK):  
+   (1) Cursor (2) Antigravity (3) Claude Code (4) OpenCode (5) Todos  
+   If kit not seeded for those hosts, run bootstrap with `--hosts=…` (see `host-agents.md`). Record in Engram + `openspec/architecture.md` → `agent_hosts`.
 2. **Ensure kit present** — if no `.agents/skills/sdd-guide`, tell user to run from kit repo:
    ```bash
-   ./bootstrap.sh /path/to/new-project --skip-autoskills
-   # or with autoskills (Node ≥ 22.6):
-   ./bootstrap.sh /path/to/new-project --yes
+   ./bootstrap.sh /path/to/new-project --skip-autoskills --hosts=cursor,claude-code
+   # or interactive hosts prompt (TTY), or --hosts=all
+   # with autoskills (Node ≥ 22.6):
+   ./bootstrap.sh /path/to/new-project --yes --hosts=all
    ```
 3. **Ask (one at a time)** when missing — **this order**:
    1. **Deploy / runtime** — `cpanel-shared` | `vps-docker` | `cloud-paas` | `local-only` | `mobile-stores` | `unknown`
@@ -35,8 +39,8 @@ Read `../_shared/hooks.md` and `../_shared/architecture-profiles.md`. Works in *
    6. Package manager: **pnpm** (required greenfield when Node/front tooling)
 4. **Scaffold minimally** (with user OK before writes):
    - From `.agents/templates/new-project/`: `package.json` (`packageManager: pnpm@…`) + `.npmrc` if Node
-   - Ensure `openspec/` + `AGENTS.md` + `GEMINI.md` + host gitignore kit lines (bootstrap usually did)
-   - Copy `.agents/templates/architecture/architecture.md` → `openspec/architecture.md`, fill deploy/shape/stack/profile; append matching snippet (`laravel-s`, `nest-s`, `react-feature`, `flutter-feature`)
+   - Ensure `openspec/` + instruction files for chosen hosts (`AGENTS.md`, and `GEMINI.md` / `CLAUDE.md` as needed) + host gitignore (`.agents/` + `.claude/` + `agent-sdd/`)
+   - Copy `.agents/templates/architecture/architecture.md` → `openspec/architecture.md`, fill **agent_hosts**, deploy/shape/stack/profile; append matching snippet (`laravel-s`, `nest-s`, `react-feature`, `flutter-feature`)
    - `git init` only if user wants and folder has no `.git`
 5. **DB policy** — ask standing preference (default: no direct writes).
 6. **`.gitignore`** — propose stack + host-project-sdd snippets; apply with OK.
