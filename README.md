@@ -43,9 +43,9 @@ mkdir -p ~/projects/mi-app && cd ~/projects/mi-app
 /path/to/agent-sdd/bootstrap.sh . --skip-autoskills   # o con autoskills
 ```
 
-Abre la carpeta en **Cursor o Antigravity** y di: **“nuevo proyecto”** / usa **`sdd-new-project`** → luego **`sdd-guide`** para la primera feature.
+Abre la carpeta en **Cursor o Antigravity** y di: **“nuevo proyecto”** / usa **`sdd-new-project`** (pregunta **deploy/runtime primero** → stack → escribe `openspec/architecture.md`) → luego **`sdd-guide`** para la primera feature.
 
-Empresa (repo ya existe): `bootstrap.sh .` → **`sdd-onboard`** → **`sdd-guide`**.
+Empresa (repo ya existe): `bootstrap.sh .` → **`sdd-onboard`** (incluye architecture si falta) → **`sdd-guide`**.
 
 ## Quick start (repo existente)
 
@@ -66,21 +66,23 @@ Se siembran **`AGENTS.md`**, **`GEMINI.md`**, `.agents/rules/`.
 
 ```text
 new-project → onboard → explore → propose → (update)
-  → apply (código + #test) → verify → review (+ ¿git?) → sync → archive
+  → apply (código + #test) → verify
+  → review (+ secure-review si critical) (+ ¿git?) → sync → archive
   → (¿front/back hermano?) → (¿ship?)
 ```
 
 | Skill | Para qué |
 | --- | --- |
 | `sdd-guide` | Conductor del ciclo |
-| `sdd-new-project` | Greenfield / carpeta vacía |
+| `sdd-new-project` | Greenfield: deploy-first + architecture.md |
 | `sdd-onboard` | Primer setup / adaptar repo existente |
 | `sdd-explore` | Pensar la idea |
-| `sdd-propose` | proposal + specs + tasks |
+| `sdd-propose` | proposal + specs + tasks (+ criticality) |
 | `sdd-update` | Corregir el plan |
-| `sdd-apply` | Implementar + tests (`#test`, gate DB) |
-| `sdd-verify` | ¿cumple specs/tasks/DoD? |
-| `sdd-review` | Review + **pregunta commit/push/PR** si completo y testeado |
+| `sdd-apply` | Implementar + tests (`#test`, gate DB, architecture) |
+| `sdd-verify` | ¿cumple specs/tasks/DoD/architecture? |
+| `sdd-review` | Review + secure-review si critical + **git ask** |
+| `sdd-secure-review` | Auditoría L1/L2/L3 en changes críticos |
 | `sdd-sync` | Specs canónicas |
 | `sdd-archive` | Cerrar change |
 
@@ -89,7 +91,9 @@ Cross-stack: change en **back** (contrato) → luego **front**. Docs: `openspec/
 ## Políticas
 
 - **pnpm** en proyectos nuevos. Legacy: detectar lockfile, no forzar.
+- **Arquitectura:** `openspec/architecture.md` (deploy → stack → perfil S/M/L). cPanel → sesgo Laravel; mobile → Flutter; composición modular.
 - **DB:** default no migraciones/updates directos. Pregunta (1) no / (2) local / (3) remoto.
+- **Critical security:** superficies críticas → `sdd-secure-review` antes del Git gate.
 - **Git:** al terminar change completo+testeado (en `sdd-review`), pregunta (0) nada / (1) commit / (2) push / (3) PR.
 - **Gitignore host:** bootstrap añade `.agents/` + `agent-sdd/`. **No** ignora `openspec/`.
 - **Gitignore del kit:** `.agents/.gitignore` excluye dogfood (`openspec/`, plans/specs, rules locales).
@@ -118,3 +122,4 @@ No se instalan en el kit; deben estar en tu máquina / MCP. Si Context7 pide aut
 - **Skills no aparecen:** abre el proyecto donde corriste bootstrap (raíz con `.agents/skills/`).
 - **Context7 no responde:** Settings → MCP → autenticar Context7; el kit usará docs oficiales por URL como fallback.
 - **Actualizar kit en un proyecto:** vuelve a correr `./bootstrap.sh /path/al/proyecto --skip-autoskills`.
+- **Smoke del kit:** `./scripts/smoke-kit.sh` → debe imprimir `SMOKE_OK`.

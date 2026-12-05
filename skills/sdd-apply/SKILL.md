@@ -8,7 +8,7 @@ description: >-
 
 # sdd-apply
 
-Read `../_shared/hooks.md` and `../_shared/engineering.md` — especially **DB gate**, **security**, **repo style**, pnpm, RTK, **graphify**, DoD.
+Read `../_shared/hooks.md`, `../_shared/engineering.md`, and `../_shared/architecture-profiles.md` — especially **DB gate**, **security**, **architecture.md**, **repo style**, pnpm, RTK, **graphify**, DoD.
 
 ## Steps
 
@@ -23,11 +23,12 @@ Read `../_shared/hooks.md` and `../_shared/engineering.md` — especially **DB g
 
    - Default unanswered → **(1) No** (generate only).
 4. **Context7 first** for any task that touches framework/library APIs — follow `../_shared/hooks.md` § Context7 (resolve → query-docs → then code). Match versions from the project lockfile/manifest when possible.
-5. Implement unchecked tasks in order. Match **repo style** (`engineering.md`). Prefer `rtk` for noisy commands. Use pnpm when the project is pnpm-based. Honor `#security` / `#test` tasks.
-6. **Tests:** implement `#test` tasks; run the project test command before claiming apply done (or note no harness / user waive).
-7. Check off completed tasks in `tasks.md`.
-8. **When all tasks are done** (or user ends the slice as “change completado”): lint/typecheck if present; **graphify update .** (hooks). Do **not** commit/push/PR here — that is **Git gate** in `/sdd-review`.
-9. Next: `/sdd-verify` → `/sdd-review` (or `/sdd-guide`).
+5. **Architecture** — if `openspec/architecture.md` exists, place new code in declared module/feature paths and profile layers (thin controllers; business rules in services; repos for persistence; compose components/modules — no copy-paste). Do not invent a new layering style mid-change without user OK. If architecture.md is missing on greenfield, stop and run new-project/onboard architecture step first.
+6. Implement unchecked tasks in order. Match **repo style** (`engineering.md`) and architecture.md. Prefer `rtk` for noisy commands. Use pnpm when the project is pnpm-based. Honor `#security` / `#test` tasks.
+7. **Tests:** implement `#test` tasks; run the project test command before claiming apply done (or note no harness / user waive).
+8. Check off completed tasks in `tasks.md`.
+9. **When all tasks are done** (or user ends the slice as “change completado”): lint/typecheck if present; **graphify update .** (hooks). Do **not** commit/push/PR here — that is **Git gate** in `/sdd-review`.
+10. Next: `/sdd-verify` → `/sdd-review` (or `/sdd-guide`).
 
 ## Rules
 

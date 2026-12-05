@@ -19,3 +19,14 @@
 ## Security notes
 
 <!-- New trust boundary? authz? secrets? or N/A -->
+
+## Criticality
+
+- critical: false
+- critical_reasons: []
+<!-- If critical: true, include #security tasks in tasks.md -->
+
+## Architecture fit
+
+- profile: <!-- S|M|L from openspec/architecture.md -->
+- module/path: <!-- feature or module this change owns -->

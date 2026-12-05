@@ -1,15 +1,16 @@
 ---
 name: sdd-new-project
 description: >-
-  Start a brand-new local project with the SDD kit: empty folder → pnpm
-  scaffold hints, openspec, AGENTS/GEMINI, gitignore, DB policy, then hand off
-  to sdd-guide. Use when user says nuevo proyecto, greenfield, from scratch,
-  create app, empezar proyecto, or folder is empty.
+  Start a brand-new local project with the SDD kit: deploy-first interview,
+  stack shortlist, architecture profile, pnpm scaffold hints, openspec,
+  AGENTS/GEMINI, gitignore, DB policy, then hand off to sdd-guide. Use when
+  user says nuevo proyecto, greenfield, from scratch, create app, empezar
+  proyecto, or folder is empty.
 ---
 
 # sdd-new-project
 
-Read `../_shared/hooks.md`. Works in **Cursor** and **Antigravity** (same `.agents/skills` + `AGENTS.md` / `GEMINI.md`).
+Read `../_shared/hooks.md` and `../_shared/architecture-profiles.md`. Works in **Cursor** and **Antigravity** (same `.agents/skills` + `AGENTS.md` / `GEMINI.md`).
 
 ## When
 
@@ -25,18 +26,21 @@ Read `../_shared/hooks.md`. Works in **Cursor** and **Antigravity** (same `.agen
    # or with autoskills (Node ≥ 22.6):
    ./bootstrap.sh /path/to/new-project --yes
    ```
-3. **Ask (one at a time)** when missing:
-   - Project name / folder
-   - Shape: **back** | **front** | **fullstack single repo** (one `openspec/` at root)
-   - Stack hints (e.g. Node+Express, Laravel, React+Vite) — do not invent versions; Context7 later at apply
-   - Package manager: **pnpm** (required greenfield)
+3. **Ask (one at a time)** when missing — **this order**:
+   1. **Deploy / runtime** — `cpanel-shared` | `vps-docker` | `cloud-paas` | `local-only` | `mobile-stores` | `unknown`
+   2. **Product shape** — back | front | fullstack-monolith | mobile | separate-repos
+   3. **Stack shortlist** — propose **1 default + 1 alternative** with tradeoffs (see architecture-profiles deploy bias). User confirms. **Mobile → Flutter only** unless user explicitly overrides. Warn if stack ≠ deploy (e.g. Nest on raw cPanel).
+   4. **Architecture profile** — S (default) | M | L
+   5. Project name / folder (if needed)
+   6. Package manager: **pnpm** (required greenfield when Node/front tooling)
 4. **Scaffold minimally** (with user OK before writes):
    - From `.agents/templates/new-project/`: `package.json` (`packageManager: pnpm@…`) + `.npmrc` if Node
    - Ensure `openspec/` + `AGENTS.md` + `GEMINI.md` + host gitignore kit lines (bootstrap usually did)
+   - Copy `.agents/templates/architecture/architecture.md` → `openspec/architecture.md`, fill deploy/shape/stack/profile; append matching snippet (`laravel-s`, `nest-s`, `react-feature`, `flutter-feature`)
    - `git init` only if user wants and folder has no `.git`
 5. **DB policy** — ask standing preference (default: no direct writes).
 6. **`.gitignore`** — propose stack + host-project-sdd snippets; apply with OK.
-7. **Next** — `/sdd-guide` or explore the first feature (“primera capability”).
+7. **Next** — `/sdd-guide` or explore the first feature (“primera capability”). Do not apply features until `openspec/architecture.md` exists.
 
 ## Rules
 

@@ -10,7 +10,7 @@ description: >-
 # sdd-guide
 
 Orchestrator only. When executing a step, **read and follow** that skill's `SKILL.md`.  
-Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`.
+Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`.
 
 Works in **Cursor** and **Antigravity** (same skill paths).
 
@@ -18,19 +18,20 @@ Works in **Cursor** and **Antigravity** (same skill paths).
 
 ```text
 new-project → onboard → explore → propose → (update)
-  → apply (code + #test) → verify → review (+ git ask) → sync → archive
+  → apply (code + #test) → verify
+  → review (+ secure-review if critical) (+ git ask) → sync → archive
   → (cross-repo sibling?) → (ship ask if needed)
 ```
 
 ## Detect state
 
-1. Empty / greenfield → **`sdd-new-project`**
-2. Kit missing / never onboarded → **onboard**
+1. Empty / greenfield → **`sdd-new-project`** (deploy-first; write `openspec/architecture.md`)
+2. Kit missing / never onboarded → **onboard** (ensure architecture.md)
 3. No active change → **explore** or **propose**
 4. Plan fixes → **update**
-5. Open tasks → **apply** (DB gate; implement `#test`)
+5. Open tasks → **apply** (DB gate; implement `#test`; honor architecture.md)
 6. Tasks done, not verified → **verify**
-7. Verified, not reviewed → **`sdd-review`** (DoD + **Git gate** when complete+tested)
+7. Verified, not reviewed → **`sdd-review`** (auto **`sdd-secure-review`** when critical; then DoD + **Git gate** when complete+tested)
 8. Reviewed, deltas not in `openspec/specs/` → **sync**
 9. Synced → **archive**; then ask cross-repo front/back if needed; ship ask if deploy implied
 
@@ -45,6 +46,7 @@ Mark the **current** step when you reply.
 5. Full feature: explore→propose→(review plan)→DB→apply→verify→review/git→sync→archive. No silent DB/git/deploy.
 6. After change **completado**: `graphify update .` (hooks) before next iteration.
 7. Docs: do not invent user/tech manuals that clone specs — `docs-policy.md`.
+8. After new-project/onboard: do not start first apply without `openspec/architecture.md`.
 
 ## Rules
 

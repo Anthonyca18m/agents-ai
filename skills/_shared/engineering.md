@@ -16,9 +16,20 @@ Default: treat every new endpoint, form, job, and file upload as untrusted input
 - **Dependencies:** avoid adding packages for trivial one-liners; if adding, prefer well-known maintained libs already aligned with the stack.
 - **Tasks:** tag sensitive work `#security` in `tasks.md` (auth, crypto, uploads, payments, personal data, admin).
 
+## Architecture source of truth
+
+- Prefer **`openspec/architecture.md`** when present (deploy target, stack, profile S/M/L, folder recipe). See `architecture-profiles.md`.
+- Greenfield: create architecture.md in `sdd-new-project` / `sdd-onboard` before first feature apply.
+- Composition: front/Flutter screens compose components/widgets; back uses capability modules and small use-cases — no god-services or copy-paste blocks.
+
+## Critical changes
+
+- Surfaces in `security-critical.md` → proposal `critical: true` and `#security` tasks.
+- `sdd-review` must run **`sdd-secure-review`** before Git gate (L1; L2 on ship/public).
+
 ## Repo style & patterns
 
-- **Match neighbors:** same folder layout, naming, error shape, test style, and import conventions as nearby files. Prefer graphify + existing code over inventing a new layer.
+- **Match neighbors:** same folder layout, naming, error shape, test style, and import conventions as nearby files. Prefer graphify + existing code over inventing a new layer. When architecture.md exists, it wins over improvisation.
 - **Formatters/linters:** if the repo has ESLint, Prettier, Biome, PHP-CS-Fixer, Ruff, etc., run or respect them before calling apply “done”. Do not fight project config.
 - **Types:** honor existing TypeScript/PHPStan/mypy strictness; do not weaken types to silence errors without user OK.
 - **Comments:** only when intent is non-obvious; no narrating what the code already says.

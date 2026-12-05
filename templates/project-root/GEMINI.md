@@ -4,18 +4,21 @@ This file mirrors project SDD rules for **Google Antigravity** (and Gemini tooli
 Cursor users: see `AGENTS.md` (same policies).
 
 Skills: `.agents/skills/sdd-*`  
-Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` (security, style, DoD)
+Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-profiles.md` + `security-critical.md` (security, style, DoD, structure)
 
 ## Default workflow
 
-1. Prefer **`sdd-guide`** — cycle: … → apply → verify → **review** (git ask) → sync → archive.
-2. New empty project → **`sdd-new-project`** first.
-3. Existing company repo → **`sdd-onboard`** after bootstrap.
+1. Prefer **`sdd-guide`** — cycle: … → apply → verify → **review** (secure-review if critical; git ask) → sync → archive.
+2. New empty project → **`sdd-new-project`** first (deploy/runtime → stack → `openspec/architecture.md`).
+3. Existing company repo → **`sdd-onboard`** after bootstrap (ensure architecture.md).
 
 ## Hard rules
 
 - **pnpm** on greenfield; legacy: respect lockfile unless asked to migrate.
+- **cPanel/shared** → Laravel bias; **mobile → Flutter**; other deploys → industry patterns (Nest/Go/Spring/…).
+- **Profile S** default: Request → thin Controller → Service → Repo → Resource; compose modules/components.
 - **DB gate:** (1) generate-only (2) local/docker (3) remote — default **(1)**.
+- **Critical:** `sdd-secure-review` before Git gate when surfaces are critical.
 - **Git:** ignore `.agents/` and `agent-sdd/` in the host repo; **do not** ignore `openspec/` by default.
 - **Context7** (or official docs fallback) before coding framework/library APIs.
 - **Git gate:** commit/push/PR only after complete+tested (ask in review). Default: nothing.

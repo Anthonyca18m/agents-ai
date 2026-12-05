@@ -103,6 +103,14 @@ Before migrations, seeds, `db push`, `DROP`/`TRUNCATE`, bulk `UPDATE`/`DELETE`, 
 - In proposal: note the sibling repo + contract fields/errors. Tag `#breaking` if clients must change.
 - After back change is reviewed/archived: guide must ask to start the front change (or confirm N/A).
 
+## Critical security gate
+
+When change is critical (`security-critical.md` / proposal flag): `sdd-review` runs `sdd-secure-review` (L1; L2 if ship/public) **before** Git gate. No silent skip.
+
+## Architecture
+
+Prefer `openspec/architecture.md` (deploy → stack → profile S/M/L). Greenfield: set during `sdd-new-project` before first apply.
+
 ## Git gate (commit / push / PR)
 
 **When:** only after a change is **complete and tested** (verify DoD + review ready) — typically at end of **`sdd-review`**, or when user says the feature/module is done.

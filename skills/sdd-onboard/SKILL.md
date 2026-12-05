@@ -9,7 +9,7 @@ description: >-
 
 # sdd-onboard
 
-Read `../_shared/hooks.md` first. Follow Engram / gitignore / DB / pnpm sections.
+Read `../_shared/hooks.md` and `../_shared/architecture-profiles.md` first. Follow Engram / gitignore / DB / pnpm / architecture sections.
 
 ## Steps
 
@@ -44,7 +44,8 @@ Read `../_shared/hooks.md` first. Follow Engram / gitignore / DB / pnpm sections
 9. **Role** — if folder/repo name suggests `back`/`api` vs `front`/`web`, say so. Remind: **each repo has its own `openspec/`**; cross-cutting features need a change (or synced contracts) on both sides.
 10. **Tooling presence** — report whether `rtk`, `graphify`, Engram MCP, **Context7 MCP** look available (do not install). If Context7 needs auth, tell the user to connect it in Cursor MCP settings.
 11. **Stack → docs** — from manifests, list main frameworks/libs that apply/propose should resolve via Context7.
-12. **Output** — short summary + next: prefer **`/sdd-guide`**, else `/sdd-explore` or `/sdd-propose`. Confirm `AGENTS.md` exists at project root.
+12. **Architecture** — if `openspec/architecture.md` is missing, run the deploy-first mini-interview from `architecture-profiles.md` (deploy → shape → 1 default stack + 1 alt → profile S/M/L). With user OK, seed from `.agents/templates/architecture/architecture.md` (+ matching snippet). Mobile → Flutter only unless explicit override. Do this before recommending the first large feature apply.
+13. **Output** — short summary + next: prefer **`/sdd-guide`**, else `/sdd-explore` or `/sdd-propose`. Confirm `AGENTS.md` and `openspec/architecture.md` exist (or are queued).
 
 ## Rules
 

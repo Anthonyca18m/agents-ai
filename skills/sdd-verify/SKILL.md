@@ -15,9 +15,11 @@ Read `../_shared/hooks.md` and `../_shared/engineering.md` (DoD + security). Pre
 2. For each task: done / partial / missing (with evidence).
 3. For each spec scenario: satisfied / not / unclear.
 4. Run **Definition of Done** from `engineering.md` (tests, lint/types, no secrets, `#security`/`#db`, graphify).
-5. List gaps and recommended fixes (update tasks or more apply). Do **not** mark clean if DoD fails.
-6. If verify is **clean** (change complete in this chat) and graphify was not refreshed at end of apply: run **`graphify update .`** (code-only) now so the next spec iteration is not stale.
-7. Do **not** archive or git. If clean → **`/sdd-review`** (then sync). Else fix via apply/update.
+5. If `openspec/architecture.md` exists: check layers match profile (no business logic in controllers in the diff); list obvious duplicated use-case/UI blocks as gaps.
+6. If proposal `critical: true` (or critical surfaces): note that **`sdd-secure-review` is still required at review** before Git gate.
+7. List gaps and recommended fixes (update tasks or more apply). Do **not** mark clean if DoD fails.
+8. If verify is **clean** (change complete in this chat) and graphify was not refreshed at end of apply: run **`graphify update .`** (code-only) now so the next spec iteration is not stale.
+9. Do **not** archive or git. If clean → **`/sdd-review`** (then sync). Else fix via apply/update.
 
 ## Rules
 

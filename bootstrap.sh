@@ -78,8 +78,8 @@ if [[ "$SAME_KIT" -eq 0 ]]; then
   done
   shopt -u nullglob
 
-  # Artifact + gitignore + new-project templates (self-contained project after bootstrap)
-  for t in artifacts gitignore-snippets new-project; do
+  # Artifact + gitignore + new-project + architecture templates
+  for t in artifacts gitignore-snippets new-project architecture; do
     if [[ -d "$KIT_ROOT/templates/$t" ]]; then
       rm -rf "$DEST/.agents/templates/$t"
       cp -R "$KIT_ROOT/templates/$t" "$DEST/.agents/templates/$t"

@@ -2,13 +2,14 @@
 name: sdd-review
 description: >-
   Review a completed change against specs, security DoD, and tests before sync.
-  Offer commit / push / PR only after the change is complete and tested. Use when
-  reviewing before merge, after verify, or user says review / PR / commit?
+  On critical changes, run sdd-secure-review before Git gate. Offer commit /
+  push / PR only after complete and tested. Use when reviewing before merge,
+  after verify, or user says review / PR / commit?
 ---
 
 # sdd-review
 
-Read `../_shared/hooks.md` (esp. **Git gate**) and `../_shared/engineering.md`.
+Read `../_shared/hooks.md` (esp. **Git gate**, **Critical security gate**), `../_shared/engineering.md`, and `../_shared/security-critical.md`.
 
 Runs **after verify**, **before sync** (or right before archive if sync already done).
 
@@ -20,19 +21,25 @@ Runs **after verify**, **before sync** (or right before archive if sync already 
    - `#test` / DoD tests passed or explicitly waived by user
    - `#security` / `#db` respected
    - No secrets in diff; style matches neighbors
-3. Short verdict: **ready** | **fix first** (list fixes).
-4. If **ready** and change is **complete + tested** → **Git gate** (hooks): ask once what to do:
+   - If `openspec/architecture.md` present: profile/layers respected (no fat controllers / obvious duplication in the diff)
+3. **Critical secure-review** — if proposal `critical: true` **or** touched surfaces match `security-critical.md`:
+   - Run / follow **`sdd-secure-review`** (L1; L2 if ship/public/`#go-live`)
+   - Require `openspec/changes/<id>/security-review.md` with verdict `pass` or `waived-by-user`
+   - Missing file or `fix-required` → verdict **fix first** (no Git gate yet)
+4. Short verdict: **ready** | **fix first** (list fixes).
+5. If **ready** and change is **complete + tested** → **Git gate** (hooks): ask once what to do:
    - (0) Nada — solo seguir SDD  
    - (1) Commit  
    - (2) Commit + push  
    - (3) Commit + push + PR  
    - (4) Solo indicar fixes / no git  
    Never commit/push/PR without this answer. Never `--no-verify` / force-push unless user explicitly asks.
-5. Cross-repo: if this was **back** with `#breaking` / API contract, remind: open matching change on **front** (or vice versa).
-6. Ship: if deploy/migration to shared env is implied, ask ship checklist (hooks § Ship) — do not deploy silently.
-7. Next: `/sdd-sync` → `/sdd-archive` (or `/sdd-guide`).
+6. Cross-repo: if this was **back** with `#breaking` / API contract, remind: open matching change on **front** (or vice versa).
+7. Ship: if deploy/migration to shared env is implied, ask ship checklist (hooks § Ship) — do not deploy silently. Ship/public may reinforce L2 from secure-review.
+8. Next: `/sdd-sync` → `/sdd-archive` (or `/sdd-guide`).
 
 ## Rules
 
 - Does not replace human review on company repos; agent review is a gate, not a rubber stamp.
 - Do not sync/archive over failing review unless user forces.
+- Do not skip secure-review on critical changes.
