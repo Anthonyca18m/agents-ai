@@ -2,7 +2,7 @@
 
 ## Context
 
-- agent_hosts: <!-- cursor, antigravity, claude-code, opencode -->
+- agent_hosts: <!-- cursor, antigravity, claude-code, opencode, codex -->
 - deploy_target: <!-- cpanel-shared | vps-docker | cloud-paas | local-only | mobile-stores -->
 - product_shape: <!-- back | front | fullstack-monolith | mobile | separate-repos -->
 - architecture_profile: S

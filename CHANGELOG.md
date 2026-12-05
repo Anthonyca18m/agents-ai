@@ -4,6 +4,16 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.3.0] — 2026-12-05
+
+### Added
+
+- **Codex** (OpenAI) as first-class host: `AGENTS.md` + `.agents/skills/`; bootstrap `--hosts=codex` / interview option (5); `all` includes Codex.
+
+### Changed
+
+- Host interview: (5) Codex, (6) All. Docs/hooks/new-project/onboard/architecture templates updated.
+
 ## [1.2.0] — 2026-12-05
 
 ### Added
@@ -48,8 +58,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.2.0 -m "agents-ai v1.2.0"
-git push origin v1.2.0
+git tag -a v1.3.0 -m "agents-ai v1.3.0"
+git push origin v1.3.0
 ```
 
 After a release, refresh host projects:

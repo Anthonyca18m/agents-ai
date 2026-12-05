@@ -25,7 +25,7 @@ See [EXTRACT.md](EXTRACT.md).
 
 **Not Speckit.** Court-booking course skills stay elsewhere as `speckit-*`.
 
-## Hosts (Cursor / Antigravity / Claude Code / OpenCode)
+## Hosts (Cursor / Antigravity / Claude Code / OpenCode / Codex)
 
 Ask **which agents you will use** and seed only what is needed (`--hosts` or interactive prompt).
 
@@ -35,11 +35,12 @@ Ask **which agents you will use** and seed only what is needed (`--hosts` or int
 | **Antigravity** | `GEMINI.md` + `AGENTS.md` | `.agents/skills/` + `.agents/rules/` |
 | **Claude Code** | `CLAUDE.md` | `.claude/skills/` (synced copy from `.agents/skills`) |
 | **OpenCode** | `AGENTS.md` | `.agents/skills/` (native compat) |
+| **Codex** | `AGENTS.md` | `.agents/skills/` (`/skills` or `$sdd-*`) |
 
 ```bash
-./bootstrap.sh /path/to/project --skip-autoskills --hosts=cursor,claude-code
+./bootstrap.sh /path/to/project --skip-autoskills --hosts=cursor,codex
 ./bootstrap.sh /path/to/project --hosts=all
-# TTY without --hosts → prompt (1)–(5)
+# TTY without --hosts → prompt (1)–(6)
 ```
 
 Same SDD cycle on every host. Details: `skills/_shared/host-agents.md`.
@@ -103,7 +104,7 @@ Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/`
 ## Policies
 
 - **pnpm** on greenfield. Legacy: detect lockfile, do not force.
-- **Hosts:** Cursor / Antigravity / Claude Code / OpenCode — ask + bootstrap `--hosts`.
+- **Hosts:** Cursor / Antigravity / Claude Code / OpenCode / Codex — ask + bootstrap `--hosts`.
 - **Instruction files:** commit `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` by default; on company repos ask private vs commit (`instruction-files.md`).
 - **Architecture:** `openspec/architecture.md` (agent_hosts → deploy → stack → profile S/M/L). Snippets: Laravel/Nest/Spring/Go + React/Vue/Angular/Flutter. cPanel → Laravel bias; mobile → Flutter.
 - **DB:** default no direct migrations/updates. Ask (1) no / (2) local / (3) remote.
@@ -124,7 +125,7 @@ Details in `skills/_shared/hooks.md`:
 | RTK | Less shell noise |
 | Caveman | Short chat |
 | **Context7** | Official/current framework API docs while coding |
-| autoskills | Stack skills at bootstrap (`-a` from `--hosts`: cursor, claude-code) |
+| autoskills | Stack skills at bootstrap (`-a` from `--hosts`: cursor, claude-code; Codex/OpenCode/Antigravity seed SDD only) |
 
 Quality: `_shared/engineering.md` + `docs-policy.md` (specs = truth; manuals/Bruno = generated).
 

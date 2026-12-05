@@ -14,7 +14,7 @@ Read `../_shared/hooks.md`, `../_shared/architecture-profiles.md`, and `../_shar
 ## Steps
 
 1. **Memory** — `mem_context` + `mem_search` for this project's SDD/DB/pnpm prefs.
-2. **Agent hosts** — if unknown, ask (1) Cursor (2) Antigravity (3) Claude Code (4) OpenCode (5) Todos. Ensure bootstrap seeds match (`.agents/skills`; Claude → `CLAUDE.md` + `.claude/skills`; Antigravity → `GEMINI.md` + rules). Read `.agents/host-agents.txt` if present. Write `agent_hosts` into `openspec/architecture.md` when creating/updating it.
+2. **Agent hosts** — if unknown, ask (1) Cursor (2) Antigravity (3) Claude Code (4) OpenCode (5) Codex (6) Todos. Ensure bootstrap seeds match (`.agents/skills`; Claude → `CLAUDE.md` + `.claude/skills`; Antigravity → `GEMINI.md` + rules; Codex/OpenCode → `AGENTS.md` + `.agents/skills`). Read `.agents/host-agents.txt` if present. Write `agent_hosts` into `openspec/architecture.md` when creating/updating it.
 3. **Scan** (project root) — note presence only, never print secret values:
    - `package.json`, `pnpm-lock.yaml` / `package-lock.json` / `yarn.lock`
    - `composer.json`, `pyproject.toml`, workspaces

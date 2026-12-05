@@ -53,7 +53,7 @@ Also read **`instruction-files.md`** for whether `AGENTS.md` / `CLAUDE.md` / `GE
 - **Greenfield:** use pnpm only (`packageManager` field, `corepack enable`). No new `package-lock.json` / `yarn.lock`.
 - **Legacy:** detect lockfile; respect it. Advise migration to pnpm; never force without user OK.
 
-## Host agents (Cursor / Antigravity / Claude Code / OpenCode)
+## Host agents (Cursor / Antigravity / Claude Code / OpenCode / Codex)
 
 Ask which host(s) the user will use — see `host-agents.md`. Same SDD cycle; only seed paths differ.
 
@@ -63,9 +63,11 @@ Ask which host(s) the user will use — see `host-agents.md`. Same SDD cycle; on
 | Antigravity | `GEMINI.md` + `AGENTS.md` | `.agents/skills/` + `.agents/rules/` |
 | Claude Code | `CLAUDE.md` | `.claude/skills/` (copy synced by bootstrap) |
 | OpenCode | `AGENTS.md` | `.agents/skills/` (native compat) |
+| Codex | `AGENTS.md` | `.agents/skills/` (`/skills` or `$sdd-*`) |
 
 - **Cursor:** heavier MCP (Context7, Engram) — prefer for company / precise API work.
 - **Antigravity:** long personal sessions / token save.
+- **Codex / OpenCode:** same skill tree as Cursor; MCP availability varies by host.
 - Bootstrap: `--hosts=…` or interactive prompt. Re-run after kit updates so Claude’s `.claude/skills` stays synced.
 - Do not maintain different SDD workflows per host — only adapters change.
 

@@ -29,4 +29,4 @@ Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-pro
 
 ## Host note
 
-Antigravity for long personal sessions / token savings; **Cursor** for MCP-heavy company work; **Claude Code** / **OpenCode** also supported via bootstrap `--hosts`. Same SDD cycle.
+Antigravity for long personal sessions / token savings; **Cursor** for MCP-heavy company work; **Claude Code** / **OpenCode** / **Codex** also supported via bootstrap `--hosts`. Same SDD cycle.

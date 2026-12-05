@@ -50,6 +50,9 @@ grep -q 'Generated views' skills/_shared/docs-policy.md || { echo "docs-policy m
 grep -q 'sdd-guide' skills/sdd-guide/SKILL.md || { echo "sdd-guide name changed"; fail=1; }
 grep -q -- '--hosts' bootstrap.sh || { echo "bootstrap missing --hosts"; fail=1; }
 grep -q 'autoskills_agents_from_hosts' bootstrap.sh || { echo "bootstrap missing autoskills host map"; fail=1; }
+grep -q 'codex' bootstrap.sh || { echo "bootstrap missing codex host"; fail=1; }
+grep -q 'codex' skills/_shared/host-agents.md || { echo "host-agents missing codex"; fail=1; }
+grep -q 'Codex' skills/sdd-new-project/SKILL.md || { echo "new-project missing Codex"; fail=1; }
 grep -q '\.claude/' templates/gitignore-snippets/host-project-sdd.gitignore || { echo "gitignore missing .claude/"; fail=1; }
 bash -n bootstrap.sh || fail=1
 if [[ "$fail" -ne 0 ]]; then echo SMOKE_FAIL; exit 1; fi

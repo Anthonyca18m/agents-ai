@@ -2,7 +2,7 @@
 
 This project uses the **SDD agent kit** (OpenSpec-shaped).  
 Skills: `.claude/skills/sdd-*` (synced from `.agents/skills/` via bootstrap).  
-Also see `AGENTS.md` (same policies for Cursor / OpenCode).
+Also see `AGENTS.md` (same policies for Cursor / OpenCode / Codex).
 
 **Language:** kit instructions = English; skill names = `sdd-*`; chat = mirror the user's language.
 

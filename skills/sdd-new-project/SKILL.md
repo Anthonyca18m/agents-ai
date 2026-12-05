@@ -11,7 +11,7 @@ description: >-
 # sdd-new-project
 
 Read `../_shared/hooks.md`, `../_shared/architecture-profiles.md`, and `../_shared/host-agents.md`.  
-Works on **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (seed the host(s) the user picks).
+Works on **Cursor**, **Antigravity**, **Claude Code**, **OpenCode**, and **Codex** (seed the host(s) the user picks).
 
 ## When
 
@@ -20,8 +20,8 @@ Works on **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (seed th
 
 ## Steps
 
-1. **Agent hosts (required first)** — ask which they will use (multi-select OK):  
-   (1) Cursor (2) Antigravity (3) Claude Code (4) OpenCode (5) Todos  
+1. **Agent hosts (required first)** — ask which they will use (multi-select OK):
+   (1) Cursor (2) Antigravity (3) Claude Code (4) OpenCode (5) Codex (6) Todos
    If kit not seeded for those hosts, run bootstrap with `--hosts=…` (see `host-agents.md`). Record in Engram + `openspec/architecture.md` → `agent_hosts`.
 2. **Ensure kit present** — if no `.agents/skills/sdd-guide`, tell user to run from kit repo:
    ```bash

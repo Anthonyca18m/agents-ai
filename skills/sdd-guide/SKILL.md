@@ -12,7 +12,7 @@ description: >-
 Orchestrator only. When executing a step, **read and follow** that skill's `SKILL.md`.  
 Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`.
 
-Works in **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (see `host-agents.md`).
+Works in **Cursor**, **Antigravity**, **Claude Code**, **OpenCode**, and **Codex** (see `host-agents.md`).
 
 ## Cycle map
 

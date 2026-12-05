@@ -8,7 +8,7 @@
 #
 # Usage:
 #   ./bootstrap.sh [dest] [--yes] [--skip-autoskills] [--force-agents-md]
-#                  [--hosts cursor,antigravity,claude-code,opencode|all]
+#                  [--hosts cursor,antigravity,claude-code,opencode,codex|all]
 #
 # dest                 Project root (default: .)
 # --yes                autoskills -y; if no --hosts and non-TTY, hosts=all
@@ -17,6 +17,7 @@
 # --hosts LIST         which agent hosts to seed (comma-separated). TTY + no flag → ask.
 #
 # Canonical skills: .agents/skills/. Claude Code also gets .claude/skills/ copy.
+# Codex / OpenCode / Cursor share AGENTS.md + .agents/skills/ (no extra copy).
 
 set -euo pipefail
 
@@ -34,11 +35,11 @@ for arg in "$@"; do
     --force-agents-md) FORCE_AGENTS_MD=1 ;;
     --hosts=*) HOSTS_RAW="${arg#--hosts=}" ;;
     --hosts)
-      echo "Use --hosts=cursor,claude-code (or --hosts=all)" >&2
+      echo "Use --hosts=cursor,claude-code,codex (or --hosts=all)" >&2
       exit 1
       ;;
     -h|--help)
-      sed -n '2,22p' "$0"
+      sed -n '2,24p' "$0"
       exit 0
       ;;
     *)
@@ -69,8 +70,8 @@ fi
 normalize_hosts() {
   local raw="$1"
   raw="$(echo "$raw" | tr '[:upper:]' '[:lower:]' | tr ' ' ',')"
-  if [[ -z "$raw" || "$raw" == "all" || "$raw" == "5" ]]; then
-    echo "cursor,antigravity,claude-code,opencode"
+  if [[ -z "$raw" || "$raw" == "all" || "$raw" == "6" ]]; then
+    echo "cursor,antigravity,claude-code,opencode,codex"
     return
   fi
   local out=()
@@ -83,7 +84,8 @@ normalize_hosts() {
       2|antigravity|agy|gemini) out+=("antigravity") ;;
       3|claude|claude-code|claude_code) out+=("claude-code") ;;
       4|opencode|open-code) out+=("opencode") ;;
-      *) echo "Unknown host: $p (use cursor|antigravity|claude-code|opencode|all)" >&2; exit 1 ;;
+      5|codex|openai-codex|openai_codex) out+=("codex") ;;
+      *) echo "Unknown host: $p (use cursor|antigravity|claude-code|opencode|codex|all)" >&2; exit 1 ;;
     esac
   done
   # unique
@@ -102,10 +104,11 @@ ask_hosts() {
     echo "  (2) Antigravity"
     echo "  (3) Claude Code"
     echo "  (4) OpenCode"
-    echo "  (5) All"
-    echo "  (comma-separated, e.g. 1,3 or cursor,claude-code)"
-    read -r -p "> " ans || ans="5"
-    [[ -z "$ans" ]] && ans="5"
+    echo "  (5) Codex (OpenAI)"
+    echo "  (6) All"
+    echo "  (comma-separated, e.g. 1,5 or cursor,codex)"
+    read -r -p "> " ans || ans="6"
+    [[ -z "$ans" ]] && ans="6"
     normalize_hosts "$ans"
     return
   fi
@@ -176,8 +179,8 @@ seed_md() {
   fi
 }
 
-# Universal + Cursor / OpenCode
-if host_enabled cursor || host_enabled opencode || host_enabled antigravity || host_enabled claude-code; then
+# Universal + Cursor / OpenCode / Codex (+ others that share AGENTS.md)
+if host_enabled cursor || host_enabled opencode || host_enabled codex || host_enabled antigravity || host_enabled claude-code; then
   seed_md "$KIT_ROOT/templates/project-root/AGENTS.md" "$DEST/AGENTS.md" "AGENTS.md"
 fi
 
@@ -221,9 +224,12 @@ if host_enabled claude-code; then
   fi
 fi
 
-# OpenCode: uses AGENTS.md + .agents/skills (already seeded)
+# OpenCode / Codex: AGENTS.md + .agents/skills (already seeded)
 if host_enabled opencode; then
   echo "    note: OpenCode reads AGENTS.md + .agents/skills/ (no extra copy)"
+fi
+if host_enabled codex; then
+  echo "    note: Codex reads AGENTS.md + .agents/skills/ (invoke via /skills or \$sdd-*)"
 fi
 
 # Host .gitignore
@@ -281,7 +287,7 @@ autoskills_agents_from_hosts() {
     case "$h" in
       cursor) agents+=("cursor") ;;
       claude-code) agents+=("claude-code") ;;
-      antigravity|opencode)
+      antigravity|opencode|codex)
         echo "    autoskills: no -a mapping for '$h' (SDD skills already seeded; stack skills via Cursor/Claude if selected)" >&2
         ;;
     esac
