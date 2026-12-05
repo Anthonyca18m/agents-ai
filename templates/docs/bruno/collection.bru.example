@@ -1,0 +1,6 @@
+meta {
+  name: SDD API scope
+}
+
+# Replace base URL via Bruno environment: {{baseUrl}}
+# Auth placeholder: {{token}}  — never commit real secrets

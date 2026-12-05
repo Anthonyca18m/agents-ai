@@ -94,9 +94,11 @@ new-project → onboard → explore → propose → (update)
 | `sdd-sync` | Canonical specs |
 | `sdd-archive` | Close the change |
 | `sdd-learn` | 1–3 patterns to Engram after archive |
+| `sdd-docs` | Tech PDF + Bruno collection from openspec/routes (`#docs`) |
+| `sdd-manual` | Non-technical user/operator PDF from openspec (`#docs`) |
 | `sdd-kit-audit` | Audit this kit (secrets/frontmatter/smoke) before release |
 
-Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; no duplicate manuals (`docs-policy.md`).
+Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; PDF/Bruno via `sdd-docs` / `sdd-manual` are **generated views** (`docs-policy.md`).
 
 ## Policies
 
@@ -124,7 +126,7 @@ Details in `skills/_shared/hooks.md`:
 | **Context7** | Official/current framework API docs while coding |
 | autoskills | Stack skills at bootstrap (`-a` from `--hosts`: cursor, claude-code) |
 
-Quality: `_shared/engineering.md` + `docs-policy.md` (specs ≠ redundant manuals).
+Quality: `_shared/engineering.md` + `docs-policy.md` (specs = truth; manuals/Bruno = generated).
 
 These are not installed by the kit; they must exist on your machine / MCP. If Context7 needs auth in Cursor, connect it so `sdd-apply` does not rely only on URL fallback.
 

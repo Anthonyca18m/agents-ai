@@ -24,7 +24,7 @@ Shared: `.agents/skills/_shared/hooks.md` + `engineering.md` + `architecture-pro
 - **Git:** ignore `.agents/` and `agent-sdd/` in the host repo; **do not** ignore `openspec/` by default.
 - **Context7** (or official docs fallback) before coding framework/library APIs.
 - **Git gate:** commit/push/PR only after complete+tested (ask in review). Default: nothing.
-- **Engineering / docs-policy:** security, tests, DoD; specs are truth — no redundant manuals.
+- **Engineering / docs-policy:** security, tests, DoD; specs are truth; optional `sdd-docs` / `sdd-manual` for PDF/Bruno views.
 - Specs under **`openspec/`** in **this** project only; back then front for APIs.
 
 ## Host note

@@ -1,0 +1,34 @@
+# <Product / module> — developer notes
+
+> Generated view from `openspec/`. Source of truth: `openspec/specs/`. Do not edit behavior here without updating specs.
+
+## Overview
+
+<!-- Short: what this module does -->
+
+## Architecture fit
+
+- Profile: S | M | L (see `openspec/architecture.md`)
+- Paths: …
+
+## API surface
+
+| Method | Path | Auth | Notes |
+| --- | --- | --- | --- |
+| GET | /api/v1/… | admin | … |
+
+Bruno collection: `docs/bruno/<scope>/`
+
+## Main flows
+
+1. …
+
+## Tests
+
+```bash
+# project test command
+```
+
+## Out of scope
+
+- …

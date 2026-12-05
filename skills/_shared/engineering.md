@@ -42,7 +42,7 @@ Default: treat every new endpoint, form, job, and file upload as untrusted input
 - Rollback / feature-flag need if deploy risk is high.
 - Tag tasks: `#db`, `#security`, `#breaking`, `#test`, `#docs` as needed.
 - Cross-repo contract note if API changes (see hooks).
-- Docs: follow `docs-policy.md` — specs first; no duplicate manuals by default.
+- Docs: follow `docs-policy.md` — specs first; optional generated views via `sdd-docs` / `sdd-manual` (`#docs`).
 
 ## Tests (explicit in apply)
 

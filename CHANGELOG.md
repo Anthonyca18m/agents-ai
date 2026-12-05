@@ -4,6 +4,19 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.2.0] — 2026-12-05
+
+### Added
+
+- `sdd-docs` — generate technical PDF (or md) + Bruno API collection from openspec/routes.
+- `sdd-manual` — generate non-technical user/operator PDF from openspec.
+- Templates under `templates/docs/` (Bruno examples, tech + user markdown stubs).
+
+### Changed
+
+- `docs-policy.md`: PDF/Bruno are **generated views**, not parallel truth; offer once on `#docs` / module-complete.
+- Wired propose / review / archive / guide / README / hooks / AGENTS / GEMINI.
+
 ## [1.1.0] — 2026-12-05
 
 ### Added
@@ -35,8 +48,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.1.0 -m "agents-ai v1.1.0"
-git push origin v1.1.0
+git tag -a v1.2.0 -m "agents-ai v1.2.0"
+git push origin v1.2.0
 ```
 
 After a release, refresh host projects:

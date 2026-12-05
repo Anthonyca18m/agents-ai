@@ -4,7 +4,7 @@ Read this from every `sdd-*` skill when relevant. Do not invent tooling that is 
 
 Also read **`engineering.md`** (same folder) for **security**, **repo style**, tests, and **Definition of Done** during propose / apply / verify / review.
 
-Also read **`docs-policy.md`** so specs are not duplicated into manuals.
+Also read **`docs-policy.md`**: openspec is truth; optional **`sdd-docs`** / **`sdd-manual`** generate PDF/Bruno views (never a second truth).
 
 Also read **`instruction-files.md`** for whether `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` are committed or private.
 
@@ -164,3 +164,8 @@ Staging/prod: confirm migrations under DB policy, rollback note from proposal, f
 ## Learn-on-archive
 
 After a successful `sdd-archive`, run **`sdd-learn`** (1–3 Engram patterns) unless the user skips. Do not bloat memory with full diffs.
+
+## Generated docs (optional)
+
+- `#docs` or whole-module complete → ask once for **`sdd-docs`** (tech PDF + Bruno) and/or **`sdd-manual`** (user PDF).
+- Never invent behavior outside openspec/code. Details: `docs-policy.md`.

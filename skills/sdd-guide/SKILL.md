@@ -20,7 +20,7 @@ Works in **Cursor**, **Antigravity**, **Claude Code**, and **OpenCode** (see `ho
 new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
   → review (+ secure-review if critical) (+ git ask) → sync → archive (+ learn)
-  → (cross-repo sibling?) → (ship ask if needed)
+  → (optional sdd-docs / sdd-manual if #docs or module-complete) → (cross-repo?) → (ship?)
 ```
 
 ## Detect state
@@ -45,7 +45,7 @@ Mark the **current** step when you reply.
 4. After success → offer next step until user stops.
 5. Full feature: explore→propose→(review plan)→DB→apply→verify→review/git→sync→archive. No silent DB/git/deploy.
 6. After change **completado**: `graphify update .` (hooks) before next iteration.
-7. Docs: do not invent user/tech manuals that clone specs — `docs-policy.md`.
+7. Docs: openspec is truth; optional **`sdd-docs`** (tech PDF + Bruno) / **`sdd-manual`** (user PDF) as generated views — `docs-policy.md`. Never invent parallel manuals.
 8. After new-project/onboard: do not start first apply without `openspec/architecture.md`.
 
 ## Rules

@@ -22,10 +22,17 @@ req=(
   templates/project-root/GEMINI.md
   skills/sdd-learn/SKILL.md
   skills/sdd-kit-audit/SKILL.md
+  skills/sdd-docs/SKILL.md
+  skills/sdd-manual/SKILL.md
   skills/_shared/instruction-files.md
+  skills/_shared/docs-policy.md
+  templates/docs/bruno/collection.bru.example
+  templates/docs/technical-dev.md.example
+  templates/docs/user-manual.md.example
   VERSION
   CHANGELOG.md
 )
+
 for f in "${req[@]}"; do
   if [[ ! -f "$f" ]]; then echo "MISSING $f"; fail=1; fi
 done
@@ -37,6 +44,9 @@ grep -q 'Host agents' skills/_shared/hooks.md || { echo "hooks missing host agen
 grep -q 'Language (tokens' skills/_shared/hooks.md || { echo "hooks missing language policy"; fail=1; }
 grep -q 'Learn-on-archive' skills/_shared/hooks.md || { echo "hooks missing learn-on-archive"; fail=1; }
 grep -q 'sdd-learn' skills/sdd-archive/SKILL.md || { echo "archive missing sdd-learn"; fail=1; }
+grep -q 'sdd-docs' skills/sdd-review/SKILL.md || { echo "review missing sdd-docs offer"; fail=1; }
+grep -q 'sdd-manual' skills/sdd-guide/SKILL.md || { echo "guide missing sdd-manual"; fail=1; }
+grep -q 'Generated views' skills/_shared/docs-policy.md || { echo "docs-policy missing generated views"; fail=1; }
 grep -q 'sdd-guide' skills/sdd-guide/SKILL.md || { echo "sdd-guide name changed"; fail=1; }
 grep -q -- '--hosts' bootstrap.sh || { echo "bootstrap missing --hosts"; fail=1; }
 grep -q 'autoskills_agents_from_hosts' bootstrap.sh || { echo "bootstrap missing autoskills host map"; fail=1; }

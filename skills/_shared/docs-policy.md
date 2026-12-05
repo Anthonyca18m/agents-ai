@@ -7,17 +7,29 @@
 | `openspec/changes/…/specs/` + `openspec/specs/` | Agent + team | **Source of truth** for behavior (Given/When/Then) |
 | `design.md` | Agent + team | Architecture only when non-obvious |
 | `proposal.md` | Team | Why / what / out of scope |
+| Generated docs (PDF / Bruno) | Humans | **Views** derived from openspec — never a second truth |
 
-**Do not** auto-generate a second “technical doc” or “user manual” that repeats the same scenarios.
+**Do not** invent behavior in manuals or Bruno that is not in openspec/code.
 
-## When extra docs are OK
+## Generated views (preferred)
 
-Only if the user asks, or the change is a **whole module/product surface** that humans will use without reading openspec:
+| Skill | Output | Audience |
+| --- | --- | --- |
+| **`sdd-docs`** | Technical PDF (or md→PDF) + Bruno API collection for touched endpoints | Other developers |
+| **`sdd-manual`** | Non-technical user/operator PDF | Clients / end users |
 
-- One doc, one audience (user **or** operator/tech) — not both copies of the same text.
-- Prefer linking/summarizing; never paste full Given/When/Then into README + specs.
-- Put under the project’s existing `docs/` (or equivalent), and link from proposal — **not** a parallel truth that drifts from `openspec/specs/`.
+### Rules for generated views
+
+1. **Source:** `openspec/specs/` + active/archived change + routes/code for request/response shapes.
+2. **When:** user asks, or tasks tagged `#docs`, or after a **whole module** is synced (ask once in review/archive — do not auto-spam PDFs every small change).
+3. **Where:** project `docs/` (e.g. `docs/technical/`, `docs/bruno/`, `docs/manuals/`). Link from proposal or README; do not duplicate Given/When/Then verbatim as a parallel spec.
+4. **Regenerate** when the change that owns the surface is updated — mark stale if openspec moved and PDF was not rebuilt.
+5. One audience per artifact (tech **or** user) — never one PDF that tries to be both.
+
+## When extra docs are OK without `#docs`
+
+Only if the user explicitly asks for a one-off export.
 
 ## Module-complete heuristic
 
-“Whole module” complete → ensure **canonical specs** are synced (`sdd-sync`). Extra user/tech doc = **optional**, explicit task (`#docs`) only when needed for onboarding or external users.
+“Whole module” complete → ensure **canonical specs** are synced (`sdd-sync`). Then **ask** whether to run `sdd-docs` and/or `sdd-manual`. Extra human docs = **optional**, explicit `#docs` or user OK.

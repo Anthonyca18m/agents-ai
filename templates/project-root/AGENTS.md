@@ -26,7 +26,7 @@ This project uses the **SDD agent kit** (OpenSpec-shaped). Skills live in `.agen
 - **Git gate:** ask commit/push/PR only when change is **complete and tested** (usually `sdd-review`). Default = do nothing.
 - **`.gitignore`:** additive diffs; apply with user OK. Host ignores `.agents/` + `.claude/` + `agent-sdd/`.
 - **Context7** before framework APIs when on Cursor (or official docs fallback).
-- **Engineering:** security, repo style, `#test`, DoD. **Docs:** specs are truth — no duplicate manuals (`docs-policy.md`).
+- **Engineering:** security, repo style, `#test`, DoD. **Docs:** specs are truth; optional `sdd-docs` / `sdd-manual` generate PDF/Bruno views (`docs-policy.md`).
 - Cross-repo: contract on back first, then front.
 - Do not invent Speckit layout unless `.specify/` already exists.
 

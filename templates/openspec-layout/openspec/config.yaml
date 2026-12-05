@@ -8,7 +8,7 @@ context: |
   Shell noise: prefer rtk for noisy test/build/install commands when available.
   Chat voice: Caveman-style brevity in chat; mirror the user's language (ES/EN). Kit files stay English; skill names stay sdd-*. Keep specs/proposal/tasks clear and complete (not caveman grammar).
   Docs: Before coding against framework/library APIs, use Context7 (resolve-library-id → query-docs) for current official docs; honor project version pins. Fallback to official doc URLs if Context7 unavailable.
-  Engineering: Follow engineering.md + docs-policy.md — security, #test, DoD, no duplicate manuals. Tag #db #security #breaking #test #docs.
+  Engineering: Follow engineering.md + docs-policy.md — security, #test, DoD; optional sdd-docs/sdd-manual for #docs. Tag #db #security #breaking #test #docs.
   Architecture: Read openspec/architecture.md when present; match profile S/M/L and composition rules (architecture-profiles.md).
   Critical security: If change is critical (security-critical.md), sdd-review must run sdd-secure-review before Git gate.
   Git gate: after complete+tested (sdd-review), ask before commit/push/PR; default do nothing.
