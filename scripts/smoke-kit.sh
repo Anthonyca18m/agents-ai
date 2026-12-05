@@ -21,7 +21,10 @@ req=(
   templates/project-root/AGENTS.md
   templates/project-root/GEMINI.md
   skills/sdd-learn/SKILL.md
+  skills/sdd-kit-audit/SKILL.md
   skills/_shared/instruction-files.md
+  VERSION
+  CHANGELOG.md
 )
 for f in "${req[@]}"; do
   if [[ ! -f "$f" ]]; then echo "MISSING $f"; fail=1; fi
@@ -36,6 +39,7 @@ grep -q 'Learn-on-archive' skills/_shared/hooks.md || { echo "hooks missing lear
 grep -q 'sdd-learn' skills/sdd-archive/SKILL.md || { echo "archive missing sdd-learn"; fail=1; }
 grep -q 'sdd-guide' skills/sdd-guide/SKILL.md || { echo "sdd-guide name changed"; fail=1; }
 grep -q -- '--hosts' bootstrap.sh || { echo "bootstrap missing --hosts"; fail=1; }
+grep -q 'autoskills_agents_from_hosts' bootstrap.sh || { echo "bootstrap missing autoskills host map"; fail=1; }
 grep -q '\.claude/' templates/gitignore-snippets/host-project-sdd.gitignore || { echo "gitignore missing .claude/"; fail=1; }
 bash -n bootstrap.sh || fail=1
 if [[ "$fail" -ne 0 ]]; then echo SMOKE_FAIL; exit 1; fi

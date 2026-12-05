@@ -1,5 +1,7 @@
 # SDD Agent Kit (OpenSpec-shaped)
 
+**Version:** see [`VERSION`](VERSION) · [`CHANGELOG.md`](CHANGELOG.md)
+
 Generic **Spec-Driven Development** kit. Skills `sdd-*`, `openspec/` layout, bootstrap + [autoskills](https://github.com/midudev/autoskills).
 
 **Language:** kit instructions are **English** (fewer tokens). Skill/command names stay `sdd-*`. Chat with the user mirrors **their** language (ES or EN).
@@ -92,6 +94,7 @@ new-project → onboard → explore → propose → (update)
 | `sdd-sync` | Canonical specs |
 | `sdd-archive` | Close the change |
 | `sdd-learn` | 1–3 patterns to Engram after archive |
+| `sdd-kit-audit` | Audit this kit (secrets/frontmatter/smoke) before release |
 
 Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; no duplicate manuals (`docs-policy.md`).
 
@@ -119,7 +122,7 @@ Details in `skills/_shared/hooks.md`:
 | RTK | Less shell noise |
 | Caveman | Short chat |
 | **Context7** | Official/current framework API docs while coding |
-| autoskills | Stack skills at bootstrap |
+| autoskills | Stack skills at bootstrap (`-a` from `--hosts`: cursor, claude-code) |
 
 Quality: `_shared/engineering.md` + `docs-policy.md` (specs ≠ redundant manuals).
 
@@ -132,3 +135,13 @@ These are not installed by the kit; they must exist on your machine / MCP. If Co
 - **Context7 silent:** Settings → MCP → auth Context7; kit falls back to official doc URLs.
 - **Update kit in a project:** re-run `./bootstrap.sh /path/to/project --skip-autoskills --hosts=…`.
 - **Kit smoke:** `./scripts/smoke-kit.sh` → must print `SMOKE_OK`.
+- **Kit audit (pre-release):** `./scripts/audit-kit.sh` → grade A–F; exit 0 if clean.
+
+## Versioning
+
+SemVer in `VERSION` + notes in `CHANGELOG.md`. Tag releases:
+
+```bash
+git tag -a "v$(tr -d '[:space:]' < VERSION)" -m "agents-ai $(tr -d '[:space:]' < VERSION)"
+git push origin "v$(tr -d '[:space:]' < VERSION)"
+```

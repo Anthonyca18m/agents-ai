@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this SDD agent kit are documented here.
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
+
+## [1.1.0] — 2026-12-05
+
+### Added
+
+- Architecture snippets: Go, Spring, Vue, Angular (plus existing Laravel/Nest/React/Flutter).
+- `sdd-learn` + learn-on-archive after `sdd-archive`.
+- Instruction-file commit policy (`instruction-files.md`) for AGENTS/CLAUDE/GEMINI.
+- Multi-host bootstrap: Cursor, Antigravity, Claude Code, OpenCode (`--hosts`).
+- `sdd-secure-review` critical gate (L1/L2/L3).
+- Architecture profiles + `openspec/architecture.md` seeds.
+- Kit language policy: English kit files; chat mirrors user language; keep `sdd-*` names.
+- `scripts/audit-kit.sh` — local AgentShield-style scan of kit skills/hooks (no ECC dependency).
+- Autoskills `-a` mapped from selected hosts (`cursor`, `claude-code`).
+
+### Changed
+
+- README / EXTRACT / hooks updated for hosts, security, architecture, versioning.
+
+## [1.0.0] — 2026-12-05
+
+### Added
+
+- Core SDD cycle skills (`sdd-guide` … `sdd-archive`).
+- Bootstrap into host projects; gitignore kit trees; OpenSpec layout templates.
+- Dual Cursor + Antigravity seeds (later expanded in 1.1.0).
+
+## Release notes
+
+Tag releases from the kit repo:
+
+```bash
+git tag -a v1.1.0 -m "agents-ai v1.1.0"
+git push origin v1.1.0
+```
+
+After a release, refresh host projects:
+
+```bash
+./bootstrap.sh /path/to/project --skip-autoskills --hosts=all
+```

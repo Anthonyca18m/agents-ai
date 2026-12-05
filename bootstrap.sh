@@ -273,16 +273,42 @@ case "$BASE" in
 esac
 echo "    detect: $KIND (role hint: $ROLE)"
 
+# Map SDD hosts → autoskills -a agents (only agents autoskills supports)
+autoskills_agents_from_hosts() {
+  local h agents=()
+  local IFS=','
+  for h in $HOSTS; do
+    case "$h" in
+      cursor) agents+=("cursor") ;;
+      claude-code) agents+=("claude-code") ;;
+      antigravity|opencode)
+        echo "    autoskills: no -a mapping for '$h' (SDD skills already seeded; stack skills via Cursor/Claude if selected)" >&2
+        ;;
+    esac
+  done
+  if [[ ${#agents[@]} -eq 0 ]]; then
+    agents=("cursor")
+  fi
+  printf '%s\n' "${agents[@]}" | awk 'NF && !seen[$0]++' | paste -sd' ' -
+}
+
 if [[ "$SKIP_AUTOSKILLS" -eq 0 ]]; then
   echo "==> Running autoskills (stack skills)…"
-  AS_ARGS=(-a cursor)
+  AS_AGENTS="$(autoskills_agents_from_hosts)"
+  # shellcheck disable=SC2206
+  AS_ARGS=(-a $AS_AGENTS)
+  echo "    autoskills agents: $AS_AGENTS"
   if [[ "$YES" -eq 1 ]]; then
     AS_ARGS+=(-y)
   fi
   if (cd "$DEST" && npx autoskills "${AS_ARGS[@]}"); then
     echo "    autoskills: ok"
+    # Keep Claude skill tree in sync if Claude is a host (autoskills may write .claude too)
+    if host_enabled claude-code && [[ "$SAME_KIT" -eq 0 ]]; then
+      sync_claude_skills
+    fi
   else
-    echo "    autoskills: FAILED (skills copy still OK). Retry: cd \"$DEST\" && npx autoskills -a cursor" >&2
+    echo "    autoskills: FAILED (sdd-* copy still OK). Retry: cd \"$DEST\" && npx autoskills -a $AS_AGENTS" >&2
   fi
 else
   echo "    autoskills: skipped"

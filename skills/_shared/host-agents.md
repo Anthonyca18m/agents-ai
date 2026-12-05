@@ -33,3 +33,13 @@ Record in `openspec/architecture.md` → `agent_hosts:` and Engram if standing.
 ```
 
 Re-run bootstrap after kit updates so `.claude/skills` stays in sync.
+
+## Autoskills
+
+When autoskills runs (bootstrap without `--skip-autoskills`), `-a` is derived from hosts:
+
+- `cursor` → `-a cursor`
+- `claude-code` → `-a claude-code`
+- `antigravity` / `opencode` → no autoskills agent id yet; SDD skills still seeded
+
+Both may be passed: `-a cursor claude-code`.
