@@ -125,7 +125,7 @@ Before migrations, seeds, `db push`, `DROP`/`TRUNCATE`, bulk `UPDATE`/`DELETE`, 
 
 ## Critical security gate
 
-When change is critical (`security-critical.md` / proposal flag): `sdd-review` runs `sdd-secure-review` (L1; L2 if ship/public) **before** Git gate. No silent skip.
+When change is critical (`security-critical.md` / proposal flag): `sdd-review` runs `sdd-secure-review` (L1 P0 + evidence; L2 if ship/public) **before** Git gate. Require `security-review.md`. `pass-with-issues` needs explicit user OK. No silent skip.
 
 ## Architecture
 

@@ -29,7 +29,7 @@ Read `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `security-critic
 5. Fill Given/When/Then in specs. Tag `#db`, `#security`, `#breaking`, `#test`, `#docs` as needed.
 6. **Cross-repo:** back|front + contract the sibling must match (hooks). Prefer back/API change before front.
 7. Security note or “N/A”. Docs: default = specs only. Add `#docs` tasks only when the user wants generated views (`sdd-docs` tech+Bruno and/or `sdd-manual` user PDF) — never a second truth (`docs-policy.md`).
-8. **Criticality** — infer from `security-critical.md` surfaces; fill proposal Criticality (`critical`, `critical_reasons`). If `critical: true`, ensure ≥1 `#security` task (default). Overriding `true`→`false` needs explicit user confirmation.
+8. **Criticality** — infer from `security-critical.md` surfaces; fill proposal Criticality (`critical`, `critical_reasons`). If `critical: true`: ensure ≥1 `#security` task (default); fill **Abuse cases** (3–7 bullets: who abuses what → deny/mitigation). Prefer `#security`/`#test` tasks that yield AuthZ/validation evidence. Overriding `true`→`false` needs explicit user confirmation. If not critical: skip abuse-cases section (or N/A).
 9. **Architecture fit** — from `openspec/architecture.md` when present: set profile + module/path for this change.
 10. If `design.md` names libraries/frameworks, skim Context7 (or note apply will verify).
 11. Stop for **user review**. Next: `/sdd-guide` or `/sdd-apply`.

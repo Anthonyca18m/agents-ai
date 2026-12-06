@@ -8,6 +8,7 @@ req=(
   skills/_shared/security-critical.md
   skills/_shared/host-agents.md
   skills/sdd-secure-review/SKILL.md
+  templates/artifacts/security-review.md
   templates/architecture/architecture.md
   templates/architecture/snippets/laravel-s.md
   templates/architecture/snippets/nest-s.md
@@ -37,6 +38,13 @@ for f in "${req[@]}"; do
   if [[ ! -f "$f" ]]; then echo "MISSING $f"; fail=1; fi
 done
 grep -q 'sdd-secure-review' skills/sdd-review/SKILL.md || { echo "review missing secure-review"; fail=1; }
+grep -q 'pass-with-issues' skills/sdd-review/SKILL.md || { echo "review missing pass-with-issues"; fail=1; }
+grep -q 'P0-01' skills/_shared/security-critical.md || { echo "security-critical missing P0-01"; fail=1; }
+grep -q 'L2-01' skills/_shared/security-critical.md || { echo "security-critical missing L2-01"; fail=1; }
+grep -q 'Evidence' skills/sdd-secure-review/SKILL.md || { echo "secure-review missing Evidence"; fail=1; }
+grep -q 'Abuse cases' templates/artifacts/proposal.md || { echo "proposal missing Abuse cases"; fail=1; }
+grep -q 'Abuse cases' skills/sdd-propose/SKILL.md || { echo "propose missing Abuse cases"; fail=1; }
+grep -q 'verdict:' templates/artifacts/security-review.md || { echo "security-review template missing verdict"; fail=1; }
 grep -q 'Agent hosts' skills/sdd-new-project/SKILL.md || { echo "new-project missing agent hosts"; fail=1; }
 grep -q 'Criticality' templates/artifacts/proposal.md || { echo "proposal missing Criticality"; fail=1; }
 grep -q 'Critical security gate' skills/_shared/hooks.md || { echo "hooks missing critical gate"; fail=1; }

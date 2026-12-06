@@ -26,6 +26,10 @@
 - critical_reasons: []
 <!-- If critical: true, include #security tasks in tasks.md -->
 
+## Abuse cases
+
+<!-- If critical: true — 3–7 bullets: who abuses what → expected deny/mitigation. If not critical: omit or N/A -->
+
 ## Architecture fit
 
 - profile: <!-- S|M|L from openspec/architecture.md -->

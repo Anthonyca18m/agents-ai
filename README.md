@@ -91,7 +91,7 @@ new-project → onboard → explore → propose → (update)
 | `sdd-apply` | Implement + tests (`#test`, DB gate, architecture) |
 | `sdd-verify` | Specs/tasks/DoD/architecture met? |
 | `sdd-review` | Review + secure-review if critical + **git ask** |
-| `sdd-secure-review` | L1/L2/L3 audit on critical changes |
+| `sdd-secure-review` | L1 P0 + evidence → `security-review.md`; L2 on go-live; L3 suggest |
 | `sdd-sync` | Canonical specs |
 | `sdd-archive` | Close the change |
 | `sdd-learn` | 1–3 patterns to Engram after archive |
@@ -108,7 +108,7 @@ Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/`
 - **Instruction files:** commit `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` by default; on company repos ask private vs commit (`instruction-files.md`).
 - **Architecture:** `openspec/architecture.md` (agent_hosts → deploy → stack → profile S/M/L). Snippets: Laravel/Nest/Spring/Go + React/Vue/Angular/Flutter. cPanel → Laravel bias; mobile → Flutter.
 - **DB:** default no direct migrations/updates. Ask (1) no / (2) local / (3) remote.
-- **Critical security:** critical surfaces → `sdd-secure-review` before Git gate.
+- **Critical security:** critical surfaces → `sdd-secure-review` (P0 evidence + `security-review.md`) before Git gate.
 - **Git:** after complete+tested change (in `sdd-review`), ask (0) nothing / (1) commit / (2) push / (3) PR.
 - **Host gitignore:** bootstrap adds `.agents/` + `.claude/` + `agent-sdd/`. **Does not** ignore `openspec/`.
 - **Kit gitignore:** excludes local dogfood (`openspec/`, plans/specs, local rules).

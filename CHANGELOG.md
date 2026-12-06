@@ -4,6 +4,20 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.4.0] — 2026-12-05
+
+### Added
+
+- **Secure Change Gate B lean:** itemized L1 P0 (P0-01…08) + L2 (L2-01…06) in `security-critical.md`.
+- Template `templates/artifacts/security-review.md` (client-showable evidence with `file:line`).
+- Proposal **Abuse cases** (3–7) when `critical: true`.
+- Verdict `pass-with-issues` (UNVERIFIED → Git gate only with explicit user OK).
+
+### Changed
+
+- `sdd-secure-review` / `sdd-review` / `sdd-propose` / `sdd-verify` / hooks / engineering wired to evidence + new verdicts.
+- Smoke asserts P0/L2 markers, template, Abuse cases, Evidence.
+
 ## [1.3.0] — 2026-12-05
 
 ### Added
@@ -58,8 +72,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.3.0 -m "agents-ai v1.3.0"
-git push origin v1.3.0
+git tag -a v1.4.0 -m "agents-ai v1.4.0"
+git push origin v1.4.0
 ```
 
 After a release, refresh host projects:

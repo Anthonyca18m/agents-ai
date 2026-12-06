@@ -25,7 +25,7 @@ Default: treat every new endpoint, form, job, and file upload as untrusted input
 ## Critical changes
 
 - Surfaces in `security-critical.md` → proposal `critical: true` and `#security` tasks.
-- `sdd-review` must run **`sdd-secure-review`** before Git gate (L1; L2 on ship/public).
+- `sdd-review` must run **`sdd-secure-review`** before Git gate (L1 P0 + evidence; L2 on ship/public). Verdicts: `pass` | `pass-with-issues` | `fix-required` | `waived-by-user` — see `security-critical.md`.
 
 ## Repo style & patterns
 

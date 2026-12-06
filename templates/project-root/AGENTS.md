@@ -22,7 +22,7 @@ This project uses the **SDD agent kit** (OpenSpec-shaped). Skills live in `.agen
 - **Deploy → stack:** cPanel/shared → Laravel bias; **mobile → Flutter only** (unless explicit override); other hosts → industry shortlist.
 - **Architecture profile** S (default) / M / L — thin controllers, services, repos; compose components/modules (no spaghetti).
 - **DB gate:** (1) generate-only (2) local/docker (3) remote — default (1).
-- **Critical security:** critical surfaces → `sdd-secure-review` before Git gate (`sdd-review`).
+- **Critical security:** critical surfaces → `sdd-secure-review` (P0 evidence → `security-review.md`) before Git gate (`sdd-review`).
 - **Git gate:** ask commit/push/PR only when change is **complete and tested** (usually `sdd-review`). Default = do nothing.
 - **`.gitignore`:** additive diffs; apply with user OK. Host ignores `.agents/` + `.claude/` + `agent-sdd/`.
 - **Context7** before framework APIs when on Cursor (or official docs fallback).
