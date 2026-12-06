@@ -7,6 +7,8 @@
 - product_shape: <!-- back | front | fullstack-monolith | mobile | separate-repos -->
 - architecture_profile: S
 - composition: modular-features
+- deploy_runtime: <!-- vps-compose | ci-only | none-manual | unset -->
+- deploy_ci: <!-- github-actions | gitlab-ci | none | unset -->
 
 ## Stack
 

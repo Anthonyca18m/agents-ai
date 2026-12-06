@@ -75,12 +75,14 @@ Ask which host(s) the user will use — see `host-agents.md`. Same SDD cycle; on
 
 Use **before** writing or changing code that depends on a framework or library API (React, Next, Vue, Laravel, Prisma, Express, Tailwind, etc.). Do **not** rely on training memory for current APIs when Context7 is available.
 
+Also use during **`sdd-deploy`**: Docker/Compose, GitHub Actions / GitLab CI, container registries, and runtime base images — same rule (current official docs over template memory).
+
 1. `resolve-library-id` with `libraryName` + short `query` for the task.
 2. Prefer official / primary package IDs; honor version pins from the project (`package.json`, composer, etc.) when Context7 offers version-specific IDs.
 3. `query-docs` with `libraryId` + one concept per call (split routing vs auth vs caching, etc.).
 4. Code from those docs; cite library/version when relevant.
 
-**Fallback** if Context7 MCP is missing/unauthenticated: fetch the official docs URL (framework site / pkg docs) via web tools; say you used fallback. Still prefer project-local examples (graphify / existing code) for *this* repo's patterns.
+**Fallback** if Context7 MCP is missing/unauthenticated: fetch the official docs URL (framework site / pkg docs / docs.docker.com / docs.github.com/actions / docs.gitlab.com) via web tools; say you used fallback. Still prefer project-local examples (graphify / existing code) for *this* repo's patterns.
 
 **When not required:** pure business logic with no library API, or the user pasted the exact API to use.
 
@@ -149,13 +151,13 @@ Prefer `openspec/architecture.md` (deploy → stack → profile S/M/L). Greenfie
 - Never `--no-verify`, force-push, or amend pushed commits unless user explicitly requests.
 - Follow the host repo’s commit style when (1)–(3).
 
-## Ship (deploy) — light checklist
+## Deploy — light checklist
 
 Ask only if the change implies deploy / migration on a shared environment (after git gate or instead if already merged). English meaning:
 
-> Ship? (1) No / local only (2) Staging checklist (3) Prod — dangerous
+> Deploy? (1) No / local only (2) Staging — run **sdd-deploy** (3) Prod — run **sdd-deploy** (dangerous)
 
-Staging/prod: confirm migrations under DB policy, rollback note from proposal, feature flag if any. **Never deploy silently.**
+Prefer skill **`sdd-deploy`**: infer architecture/git/Docker → ask gaps → harden compose + one CI profile (GitHub Actions | GitLab CI | none) → go-live checklist. Staging/prod: migrations under DB policy, rollback note, feature flag if any. Critical prod → L2 via `sdd-secure-review`. **Never deploy silently.**
 
 ## Tests (visible step)
 

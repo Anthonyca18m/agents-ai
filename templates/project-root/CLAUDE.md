@@ -20,6 +20,7 @@ Also see `AGENTS.md` (same policies for Cursor / OpenCode / Codex).
 - **Architecture:** `openspec/architecture.md` profile S/M/L; thin controllers; compose modules/components.
 - **DB gate:** (1) generate-only (2) local/docker (3) remote — default (1).
 - **Critical:** `sdd-secure-review` before Git gate when critical.
+- **Deploy:** prefer **`sdd-deploy`** for prod Docker/CI packaging; never deploy silently.
 - **Git gate:** ask before commit/push/PR after complete+tested. Default: nothing.
 - Host ignores `.agents/`, `.claude/` (skill copies), `agent-sdd/`. Commit `openspec/` when useful.
 - Prefer project patterns + official docs over inventing APIs.

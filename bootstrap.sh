@@ -141,7 +141,7 @@ if [[ "$SAME_KIT" -eq 0 ]]; then
   done
   shopt -u nullglob
 
-  for t in artifacts gitignore-snippets new-project architecture; do
+  for t in artifacts gitignore-snippets new-project architecture deploy docs; do
     if [[ -d "$KIT_ROOT/templates/$t" ]]; then
       rm -rf "$DEST/.agents/templates/$t"
       cp -R "$KIT_ROOT/templates/$t" "$DEST/.agents/templates/$t"

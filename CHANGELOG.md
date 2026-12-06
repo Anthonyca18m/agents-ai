@@ -4,6 +4,16 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.5.0] — 2026-12-05
+
+### Added
+
+- **`sdd-deploy`** — production packaging: infer architecture/git/Docker → ask gaps → harden Compose + one CI profile (`github-actions` | `gitlab-ci` | `none`) + go-live checklist. Never silent deploy.
+- `skills/_shared/deploy-profiles.md` + `templates/deploy/` (Dockerfile/compose/Actions/GitLab examples).
+- `architecture.md` optional `deploy_runtime` / `deploy_ci`; hooks/guide/review wire to `sdd-deploy`.
+- Bootstrap copies `templates/deploy` (and `templates/docs`).
+- Deploy **must** consult current official docs (Context7 → else official URL) for Docker/CI/registry before writing artifacts; kit templates are stubs only.
+
 ## [1.4.0] — 2026-12-05
 
 ### Added
@@ -72,8 +82,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.4.0 -m "agents-ai v1.4.0"
-git push origin v1.4.0
+git tag -a v1.5.0 -m "agents-ai v1.5.0"
+git push origin v1.5.0
 ```
 
 After a release, refresh host projects:

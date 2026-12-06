@@ -77,7 +77,7 @@ Seeds **`AGENTS.md`**, and **`GEMINI.md` / `CLAUDE.md`** as needed, plus `.agent
 new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
   → review (+ secure-review if critical) (+ git?) → sync → archive (+ learn)
-  → (sibling front/back?) → (ship?)
+  → (sibling front/back?) → (deploy / sdd-deploy?)
 ```
 
 | Skill | Purpose |
@@ -97,6 +97,7 @@ new-project → onboard → explore → propose → (update)
 | `sdd-learn` | 1–3 patterns to Engram after archive |
 | `sdd-docs` | Tech PDF + Bruno collection from openspec/routes (`#docs`) |
 | `sdd-manual` | Non-technical user/operator PDF from openspec (`#docs`) |
+| `sdd-deploy` | Prod packaging: infer → gaps → Docker Compose harden + one CI (Actions/GitLab) + go-live checklist |
 | `sdd-kit-audit` | Audit this kit (secrets/frontmatter/smoke) before release |
 
 Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; PDF/Bruno via `sdd-docs` / `sdd-manual` are **generated views** (`docs-policy.md`).

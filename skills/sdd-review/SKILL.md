@@ -37,7 +37,7 @@ Runs **after verify**, **before sync** (or right before archive if sync already 
    - (4) Only list fixes / no git  
    Never commit/push/PR without this answer. Never `--no-verify` / force-push unless user explicitly asks.
 6. Cross-repo: if this was **back** with `#breaking` / API contract, remind: open matching change on **front** (or vice versa).
-7. Ship: if deploy/migration to shared env is implied, ask ship checklist (hooks § Ship) — do not deploy silently. Ship/public may reinforce L2 from secure-review.
+7. Deploy: if deploy/migration to shared env is implied, ask Deploy (hooks) and prefer **`sdd-deploy`** for prod packaging + CI checklist — do not deploy silently. Prod/public may reinforce L2 from secure-review.
 8. **Docs offer (once):** if `#docs` tasks remain or this looks like a **whole module** complete — ask whether to run **`sdd-docs`** and/or **`sdd-manual`** after sync (do not auto-generate PDFs).
 9. Next: `/sdd-sync` → `/sdd-archive` (or `/sdd-guide`).
 

@@ -10,7 +10,7 @@ description: >-
 # sdd-guide
 
 Orchestrator only. When executing a step, **read and follow** that skill's `SKILL.md`.  
-Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`.
+Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `deploy-profiles.md`.
 
 Works in **Cursor**, **Antigravity**, **Claude Code**, **OpenCode**, and **Codex** (see `host-agents.md`).
 
@@ -20,7 +20,7 @@ Works in **Cursor**, **Antigravity**, **Claude Code**, **OpenCode**, and **Codex
 new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
   → review (+ secure-review if critical) (+ git ask) → sync → archive (+ learn)
-  → (optional sdd-docs / sdd-manual if #docs or module-complete) → (cross-repo?) → (ship?)
+  → (optional sdd-docs / sdd-manual if #docs or module-complete) → (cross-repo?) → (deploy / sdd-deploy?)
 ```
 
 ## Detect state
@@ -33,7 +33,7 @@ new-project → onboard → explore → propose → (update)
 6. Tasks done, not verified → **verify**
 7. Verified, not reviewed → **`sdd-review`** (auto **`sdd-secure-review`** when critical; then DoD + **Git gate** when complete+tested)
 8. Reviewed, deltas not in `openspec/specs/` → **sync**
-9. Synced → **archive** (+ **`sdd-learn`** 1–3 patterns); then ask cross-repo front/back if needed; ship ask if deploy implied
+9. Synced → **archive** (+ **`sdd-learn`** 1–3 patterns); then ask cross-repo front/back if needed; if deploy implied → offer **`sdd-deploy`** (hooks Deploy)
 
 Mark the **current** step when you reply.
 
