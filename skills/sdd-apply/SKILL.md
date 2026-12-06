@@ -25,11 +25,12 @@ Read `../_shared/hooks.md`, `../_shared/engineering.md`, and `../_shared/archite
    - Default unanswered → **(1) No** (generate only).
 4. **Context7 first** for any task that touches framework/library APIs — follow `../_shared/hooks.md` § Context7 (resolve → query-docs → then code). Match versions from the project lockfile/manifest when possible.
 5. **Architecture** — if `openspec/architecture.md` exists, place new code in declared module/feature paths and profile layers (thin controllers; business rules in services; repos for persistence; compose components/modules — no copy-paste). Do not invent a new layering style mid-change without user OK. If architecture.md is missing on greenfield, stop and run new-project/onboard architecture step first.
-6. Implement unchecked tasks in order. Match **repo style** (`engineering.md`) and architecture.md. Prefer `rtk` for noisy commands. Use pnpm when the project is pnpm-based. Honor `#security` / `#test` tasks.
+6. Implement unchecked tasks in order. Match **repo style** (`engineering.md`) and architecture.md. Prefer `rtk` for noisy commands. Use pnpm when the project is pnpm-based. Honor `#security` / `#test` tasks. Keep Layer A security rules in mind while coding (secrets, AuthZ, validation, logs).
 7. **Tests:** implement `#test` tasks; run the project test command before claiming apply done (or note no harness / user waive).
 8. Check off completed tasks in `tasks.md`.
-9. **When all tasks are done** (or user ends the slice as “change completado”): lint/typecheck if present; **graphify update .** (hooks). Do **not** commit/push/PR here — that is **Git gate** in `/sdd-review`.
-10. Next: `/sdd-verify` → `/sdd-review` (or `/sdd-guide`).
+9. **P0 apply (mini)** — if `critical: true`, any `#security` task, or touched critical surfaces: run **P0-A01…P0-A05** from `engineering.md` on the **touched** diff. Fix `NOT MET` (or explicit waiver) before calling apply done. Print a short 5-row table. Still require full **`sdd-secure-review`** later at review when critical.
+10. **When all tasks are done** (or user ends the slice as “change completado”): lint/typecheck if present; **graphify update .** (hooks). Do **not** commit/push/PR here — that is **Git gate** in `/sdd-review`.
+11. Next: `/sdd-verify` → `/sdd-review` (or `/sdd-guide`).
 
 ## Rules
 
@@ -38,5 +39,5 @@ Read `../_shared/hooks.md`, `../_shared/engineering.md`, and `../_shared/archite
 - Under (1): write migration files / SQL only; do not execute against a live DB.
 - Under (2): local/docker only; refuse remote URLs.
 - Under (3): proceed with caution; confirm irreversible ops.
-- Follow `engineering.md` security + DoD; no drive-by refactors.
+- Follow `engineering.md` security + **P0-A** when triggered + DoD; no drive-by refactors.
 - If user is lost on slash order, prefer continuing via `/sdd-guide`.

@@ -4,6 +4,12 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.5.2] — 2026-12-05
+
+### Added
+
+- **P0 apply (mini)** P0-A01…P0-A05 in `engineering.md` — secrets, AuthN/Z, validation, log redaction, no security disable — run in `sdd-apply` when critical / `#security` / critical surfaces. Does not replace `sdd-secure-review`.
+
 ## [1.5.1] — 2026-12-05
 
 ### Added
@@ -88,8 +94,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.5.1 -m "agents-ai v1.5.1"
-git push origin v1.5.1
+git tag -a v1.5.2 -m "agents-ai v1.5.2"
+git push origin v1.5.2
 ```
 
 After a release, refresh host projects:

@@ -14,7 +14,7 @@ Read `../_shared/hooks.md` and `../_shared/engineering.md` (DoD + security). Pre
 1. Load active change artifacts + relevant code.
 2. For each task: done / partial / missing (with evidence).
 3. For each spec scenario: satisfied / not / unclear.
-4. Run **Definition of Done** from `engineering.md` (tests, lint/types, no secrets, `#security`/`#db`, graphify).
+4. Run **Definition of Done** from `engineering.md` (tests, lint/types, no secrets, `#security`/`#db`, P0-A if critical/`#security`, graphify).
 5. If `openspec/architecture.md` exists: check layers match profile (no business logic in controllers in the diff); list obvious duplicated use-case/UI blocks as gaps.
 6. If proposal `critical: true` (or critical surfaces): note that **`sdd-secure-review` is still required at review** before Git gate. If `security-review.md` already exists, mention its verdict (still re-check at review if diff grew).
 7. List gaps and recommended fixes (update tasks or more apply). Do **not** mark clean if DoD fails.

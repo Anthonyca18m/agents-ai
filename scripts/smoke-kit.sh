@@ -68,6 +68,8 @@ grep -q 'github-actions' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy missin
 grep -q 'Official docs first' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy missing Official docs first"; fail=1; }
 grep -q 'Official docs (required)' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing Official docs"; fail=1; }
 grep -q 'P0-D01' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing P0-D01"; fail=1; }
+grep -q 'P0-A01' skills/_shared/engineering.md || { echo "engineering missing P0-A01"; fail=1; }
+grep -q 'P0 apply (mini)' skills/sdd-apply/SKILL.md || { echo "sdd-apply missing P0 apply mini"; fail=1; }
 grep -q 'P0 deploy hardening' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy missing P0 deploy hardening"; fail=1; }
 grep -q 'Also use during' skills/_shared/hooks.md && grep -q 'sdd-deploy' skills/_shared/hooks.md || { echo "hooks Context7 missing sdd-deploy note"; fail=1; }
 grep -q 'deploy_runtime' templates/architecture/architecture.md || { echo "architecture missing deploy_runtime"; fail=1; }

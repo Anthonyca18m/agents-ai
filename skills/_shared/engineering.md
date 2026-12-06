@@ -16,6 +16,21 @@ Default: treat every new endpoint, form, job, and file upload as untrusted input
 - **Dependencies:** avoid adding packages for trivial one-liners; if adding, prefer well-known maintained libs already aligned with the stack.
 - **Tasks:** tag sensitive work `#security` in `tasks.md` (auth, crypto, uploads, payments, personal data, admin).
 
+## P0 apply (mini — while coding)
+
+Run in **`sdd-apply`** before claiming the apply slice done when **any** of: proposal `critical: true`, ≥1 `#security` task, or the diff touches critical surfaces (`security-critical.md`).  
+Statuses: `MET` | `NOT MET` | `N/A` — one evidence hint each (`path:line` or “N/A: …”). Does **not** replace full `sdd-secure-review` at review.
+
+| ID | Control |
+| --- | --- |
+| P0-A01 | No secrets/credentials in the code or diff (use env / secret manager) |
+| P0-A02 | New/changed protected routes have AuthN/AuthZ (who can call; deny-by-default if app has auth) |
+| P0-A03 | Untrusted input validated/sanitized at the boundary (API/form/job/upload touched) |
+| P0-A04 | Logs/errors do not dump tokens, passwords, full PII, or auth headers |
+| P0-A05 | No committed “disable auth/TLS/CSRF/CORS lockdown just for now” without explicit user OK + restore task |
+
+Any applicable `NOT MET` → fix before apply “done” (or explicit user waiver this session). Print a 5-row mini table in chat (keep short).
+
 ## Architecture source of truth
 
 - Prefer **`openspec/architecture.md`** when present (deploy target, stack, profile S/M/L, folder recipe). See `architecture-profiles.md`.
@@ -58,7 +73,7 @@ Before handoff as complete:
 2. `#test` / relevant tests pass (or user waived / no harness).
 3. Lint / typecheck / format for touched stack — clean or explicitly waived.
 4. No secrets or `.env` values in the diff.
-5. `#security` / `#db` gates respected.
+5. `#security` / `#db` gates respected; if critical/`#security`, **P0-A** mini check done in apply.
 6. `graphify update .` (code-only) after change completion — see hooks.
 7. Then **`sdd-review`** → Git gate (ask commit/push/PR). Do not skip to silent git.
 
