@@ -28,7 +28,9 @@
 
 ## Abuse cases
 
-<!-- If critical: true — 3–7 bullets: who abuses what → expected deny/mitigation. If not critical: omit or N/A -->
+<!-- If critical: true — 3–7 bullets: who abuses what → expected deny/mitigation.
+     Include UI bypass / bad user behavior AND direct API abuse (what the back receives).
+     If not critical: omit or N/A -->
 
 ## Architecture fit
 

@@ -37,6 +37,26 @@ Optional override: `openspec/config.yaml` → `security.critical_surfaces` (exte
 | P0-06 | Errors/logs do not leak secrets/PII/stack to clients | Error handler / log calls |
 | P0-07 | Rate limit or equivalent on public/mutating endpoints (or N/A justified) | Middleware/gateway note |
 | P0-08 | XSS/CSRF controls if cookie-session or HTML UI touched | CSRF token / SameSite / escape; else N/A |
+| P0-09 | **UI is not the security boundary** — sensitive rules enforced on the server (or N/A if no UI / back-only with no client trust) | Server policy/validator/`file:line`; not “front hides the button” |
+| P0-10 | **All client input untrusted** — body/query/headers/files/hidden fields/role flags/prices/ids from the client are re-checked or ignored server-side | DTO/FormRequest/guards; no trust of client-only claims |
+
+## Client abuse lens (required in L1 secure-review)
+
+Assume a hostile or careless **end user** (and anyone who can call the API without using your UI).
+
+In `security-review.md` § **Client abuse**, list **2–5** concrete behaviors, each with expected deny/mitigation + evidence:
+
+Examples (pick what fits the change):
+
+- Skip / reorder UI steps; submit API directly (curl/Postman/Burp)
+- Change ids in URL/body (IDOR / horizontal privilege)
+- Tamper hidden fields, disabled inputs, client-only “role”, price, quantity, discounts
+- Replay / double-submit mutating requests
+- Upload unexpected type/size/name; XSS payload in text fields
+- Use another user’s token/session if obtainable
+
+Front-only change: still ask what the **back already receives** for those flows; if sibling back not in scope, mark residual and `#breaking` / follow-up if needed.  
+Back-only change: abuse cases focus on **what the back receives**, not only happy-path UI.
 
 ## L2 checklist (go-live only)
 

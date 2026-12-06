@@ -4,6 +4,12 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.5.3] — 2026-12-05
+
+### Added
+
+- **Client abuse lens** in secure-review: bad user/UI bypass + untrusted back input; P0-09 (UI not security boundary) + P0-10 (all client input untrusted); `security-review.md` § Client abuse; propose abuse cases cover UI + direct API.
+
 ## [1.5.2] — 2026-12-05
 
 ### Added
@@ -94,8 +100,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.5.2 -m "agents-ai v1.5.2"
-git push origin v1.5.2
+git tag -a v1.5.3 -m "agents-ai v1.5.3"
+git push origin v1.5.3
 ```
 
 After a release, refresh host projects:

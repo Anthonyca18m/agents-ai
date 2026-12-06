@@ -8,11 +8,20 @@
 
 ## Scope
 
-<!-- Touched surfaces / trust boundaries -->
+<!-- Touched surfaces / trust boundaries (front and/or back) -->
 
 ## Abuse cases covered
 
 <!-- Shorten from proposal (3–7); or N/A if forced manual run -->
+
+## Client abuse
+
+<!-- 2–5 hostile/careless user behaviors: UI bypass, tampered fields/ids, direct API, uploads, XSS text.
+     For each: server deny/mitigation + evidence (path:line or test). Front validation alone is NOT enough. -->
+
+| Behavior | Server mitigation | Evidence |
+| --- | --- | --- |
+| <!-- e.g. change order id in URL --> | <!-- e.g. AuthZ scope --> | <!-- path:line --> |
 
 ## L1 P0
 
@@ -26,6 +35,8 @@
 | P0-06 | | |
 | P0-07 | | |
 | P0-08 | | |
+| P0-09 | | |
+| P0-10 | | |
 
 ## L2 (if run)
 

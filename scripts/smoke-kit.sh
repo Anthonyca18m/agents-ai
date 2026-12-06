@@ -69,6 +69,10 @@ grep -q 'Official docs first' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy m
 grep -q 'Official docs (required)' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing Official docs"; fail=1; }
 grep -q 'P0-D01' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing P0-D01"; fail=1; }
 grep -q 'P0-A01' skills/_shared/engineering.md || { echo "engineering missing P0-A01"; fail=1; }
+grep -q 'P0-09' skills/_shared/security-critical.md || { echo "security-critical missing P0-09"; fail=1; }
+grep -q 'P0-10' skills/_shared/security-critical.md || { echo "security-critical missing P0-10"; fail=1; }
+grep -q 'Client abuse' skills/sdd-secure-review/SKILL.md || { echo "secure-review missing Client abuse"; fail=1; }
+grep -q 'Client abuse' templates/artifacts/security-review.md || { echo "security-review template missing Client abuse"; fail=1; }
 grep -q 'P0 apply (mini)' skills/sdd-apply/SKILL.md || { echo "sdd-apply missing P0 apply mini"; fail=1; }
 grep -q 'P0 deploy hardening' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy missing P0 deploy hardening"; fail=1; }
 grep -q 'Also use during' skills/_shared/hooks.md && grep -q 'sdd-deploy' skills/_shared/hooks.md || { echo "hooks Context7 missing sdd-deploy note"; fail=1; }
