@@ -1,0 +1,22 @@
+# Staging compose — lighter twin of prod. Copy to docker-compose.staging.yml.
+# Use a distinct IMAGE_TAG / registry path from prod. Never point staging at prod DB.
+
+services:
+  app:
+    image: ${IMAGE_NAME}:${IMAGE_TAG}
+    restart: unless-stopped
+    env_file:
+      - .env.staging
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

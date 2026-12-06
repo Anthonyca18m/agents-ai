@@ -4,6 +4,25 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.6.0] — 2026-12-05
+
+### Added
+
+- **`sdd-hotfix`** — thin urgent prod-fix path (gates still apply).
+- Deploy templates: `Dockerfile.node` / `Dockerfile.laravel`, `docker-compose.staging`, `env.prod.example`.
+- Observability lite in `deploy-profiles.md` (health + log rotation).
+- Kit CI: `.github/workflows/kit-ci.yml` (smoke + audit).
+- `sdd-update` **Security refresh** (criticality / abuse cases / `#security`).
+
+### Changed
+
+- Instruction files + `sdd-core` + EXTRACT aligned (`sdd-deploy`, `.claude/`, shared policies).
+- Archive/guide offer **`sdd-deploy`** explicitly (no vague “Ship ask”).
+- CI/compose stubs: **no floating `:latest`** for prod images (P0-D03).
+- P0-A table maps to P0-01/02/04/06 + A05.
+- Bootstrap: remove empty architecture stub; note to run new-project/onboard.
+- Smoke/audit cover hotfix, deploy wiring, docs-policy, deploy-profiles.
+
 ## [1.5.3] — 2026-12-05
 
 ### Added
@@ -100,8 +119,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.5.3 -m "agents-ai v1.5.3"
-git push origin v1.5.3
+git tag -a v1.6.0 -m "agents-ai v1.6.0"
+git push origin v1.6.0
 ```
 
 After a release, refresh host projects:

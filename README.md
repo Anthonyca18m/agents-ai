@@ -78,6 +78,7 @@ new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
   → review (+ secure-review if critical) (+ git?) → sync → archive (+ learn)
   → (sibling front/back?) → (deploy / sdd-deploy?)
+  → (hotfix / sdd-hotfix when prod incident)
 ```
 
 | Skill | Purpose |
@@ -98,6 +99,7 @@ new-project → onboard → explore → propose → (update)
 | `sdd-docs` | Tech PDF + Bruno collection from openspec/routes (`#docs`) |
 | `sdd-manual` | Non-technical user/operator PDF from openspec (`#docs`) |
 | `sdd-deploy` | Prod packaging: infer → gaps → Docker Compose harden + one CI (Actions/GitLab) + go-live checklist |
+| `sdd-hotfix` | Urgent prod fix — thin change path; gates still apply |
 | `sdd-kit-audit` | Audit this kit (secrets/frontmatter/smoke) before release |
 
 Cross-stack: change on **back** (contract) → then **front**. Docs: `openspec/` is truth; PDF/Bruno via `sdd-docs` / `sdd-manual` are **generated views** (`docs-policy.md`).

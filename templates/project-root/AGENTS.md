@@ -13,8 +13,9 @@ This project uses the **SDD agent kit** (OpenSpec-shaped). Skills live in `.agen
 
 1. Prefer **`sdd-guide`** — cycle includes apply → verify → **review** (secure-review if critical, then git ask) → sync → archive.
 2. Empty / new app → **`sdd-new-project`** (**agent hosts** first, then deploy/runtime → stack → `openspec/architecture.md`). Existing repo → **`sdd-onboard`**.
-3. Read `_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `host-agents.md`.
+3. Read `_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `deploy-profiles.md`, `host-agents.md`.
 4. Specs under **`openspec/`** (this repo only; back and front are separate). Structure truth: **`openspec/architecture.md`**.
+5. After archive / go-live → **`sdd-deploy`**. Urgent prod fix → **`sdd-hotfix`**.
 
 ## Hard rules
 

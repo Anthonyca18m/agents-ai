@@ -22,11 +22,12 @@ Templates: `.agents/templates/deploy/` (fallback kit `templates/deploy/`) — **
 5. **Official docs first** — before writing/adapting deploy files, follow hooks § Context7 (or official-docs fallback) for the tools you will touch: Docker / Compose, GitHub Actions or GitLab CI, registry (GHCR/etc.), and stack runtime image tags. Do **not** invent current workflow syntax or base images from memory. Say briefly which docs you used.
 6. **Plan** files to add/change from templates (one CI profile only), adjusted to those docs. If overwriting existing CI/compose, confirm first.
 7. With user OK → write artifacts; adapt to stack (Laravel/Nest/Go/etc. from architecture.md). Apply hardening from docs + **P0-D** table in `deploy-profiles.md`.
-8. **P0 deploy hardening** — evaluate P0-D01…P0-D08 with status + evidence; fix `NOT MET` or get explicit waiver before “ready”.
-9. Print **go-live checklist** (build → tag/push → server pull/up → DB gate for migrations → smoke URL → rollback) **including the P0-D table**. Mark which remote steps need explicit OK.
-10. Stop. Do **not** SSH/kubectl/compose against prod unless user explicitly authorizes that step now.
-11. Persist optional fields on `openspec/architecture.md` when useful: `deploy_runtime`, `deploy_ci` (so next run asks less).
-12. Next: archive/docs if pending, or stop.
+8. **P0 deploy hardening** — evaluate P0-D01…P0-D08 with status + evidence; fix `NOT MET` or get explicit waiver before “ready”. Include **observability lite** (health + log rotation; see `deploy-profiles.md`).
+9. Prefer stack Dockerfile (`Dockerfile.node.example` / `Dockerfile.laravel.example`) and `docker-compose.staging.example` when env is staging.
+10. Print **go-live checklist** (build → tag/push → server pull/up → DB gate for migrations → smoke URL → rollback) **including the P0-D table**. Mark which remote steps need explicit OK.
+11. Stop. Do **not** SSH/kubectl/compose against prod unless user explicitly authorizes that step now.
+12. Persist optional fields on `openspec/architecture.md` when useful: `deploy_runtime`, `deploy_ci` (so next run asks less).
+13. Next: archive/docs if pending, or stop.
 
 ## Rules
 

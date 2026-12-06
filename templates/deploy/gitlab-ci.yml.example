@@ -1,5 +1,5 @@
 # Copy or merge into .gitlab-ci.yml — adjust image and deploy job.
-# Deploy is manual (when: manual).
+# Deploy is manual (when: manual). P0-D03: SHA tag only (no :latest for prod).
 
 stages:
   - build
@@ -16,9 +16,8 @@ build:
   before_script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
   script:
-    - docker build -t "$IMAGE_NAME:$CI_COMMIT_SHA" -t "$IMAGE_NAME:latest" .
+    - docker build -t "$IMAGE_NAME:$CI_COMMIT_SHA" .
     - docker push "$IMAGE_NAME:$CI_COMMIT_SHA"
-    - docker push "$IMAGE_NAME:latest"
   only:
     - main
 

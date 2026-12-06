@@ -21,13 +21,13 @@ Default: treat every new endpoint, form, job, and file upload as untrusted input
 Run in **`sdd-apply`** before claiming the apply slice done when **any** of: proposal `critical: true`, ≥1 `#security` task, or the diff touches critical surfaces (`security-critical.md`).  
 Statuses: `MET` | `NOT MET` | `N/A` — one evidence hint each (`path:line` or “N/A: …”). Does **not** replace full `sdd-secure-review` at review.
 
-| ID | Control |
-| --- | --- |
-| P0-A01 | No secrets/credentials in the code or diff (use env / secret manager) |
-| P0-A02 | New/changed protected routes have AuthN/AuthZ (who can call; deny-by-default if app has auth) |
-| P0-A03 | Untrusted input validated/sanitized at the boundary (API/form/job/upload touched) |
-| P0-A04 | Logs/errors do not dump tokens, passwords, full PII, or auth headers |
-| P0-A05 | No committed “disable auth/TLS/CSRF/CORS lockdown just for now” without explicit user OK + restore task |
+| ID | Maps to | Control (apply-time) |
+| --- | --- | --- |
+| P0-A01 | P0-01 | No secrets/credentials in the code or diff |
+| P0-A02 | P0-02 / P0-03 | AuthN/AuthZ on new/changed protected routes (deny-by-default if app has auth) |
+| P0-A03 | P0-04 | Untrusted input validated at the boundary |
+| P0-A04 | P0-06 | Logs/errors do not dump tokens, passwords, full PII, or auth headers |
+| P0-A05 | (apply-only) | No committed “disable auth/TLS/CSRF/CORS lockdown just for now” without user OK + restore task |
 
 Any applicable `NOT MET` → fix before apply “done” (or explicit user waiver this session). Print a 5-row mini table in chat (keep short).
 
@@ -40,7 +40,7 @@ Any applicable `NOT MET` → fix before apply “done” (or explicit user waive
 ## Critical changes
 
 - Surfaces in `security-critical.md` → proposal `critical: true` and `#security` tasks.
-- `sdd-review` must run **`sdd-secure-review`** before Git gate (L1 P0 + evidence; L2 on ship/public). Verdicts: `pass` | `pass-with-issues` | `fix-required` | `waived-by-user` — see `security-critical.md`.
+- `sdd-review` must run **`sdd-secure-review`** before Git gate (L1 P0 + evidence; L2 on go-live/public). Verdicts: `pass` | `pass-with-issues` | `fix-required` | `waived-by-user` — see `security-critical.md`.
 
 ## Repo style & patterns
 

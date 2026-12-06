@@ -1,0 +1,25 @@
+# Node / Nest-style multi-stage — adapt package manager and start command.
+# Verify against current Node + Docker docs (Context7 / official) before use.
+
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json pnpm-lock.yaml* package-lock.json* yarn.lock* ./
+RUN if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile; \
+    elif [ -f yarn.lock ]; then yarn install --frozen-lockfile; \
+    else npm ci; fi
+COPY . .
+RUN if [ -f pnpm-lock.yaml ]; then pnpm build; \
+    elif [ -f yarn.lock ]; then yarn build; \
+    else npm run build; fi
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+RUN addgroup -S app && adduser -S app -G app
+COPY --from=build /app/package.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+USER app
+EXPOSE 3000
+HEALTHCHECK CMD wget -qO- http://127.0.0.1:3000/health || exit 1
+CMD ["node", "dist/main.js"]

@@ -26,6 +26,7 @@ req=(
   skills/sdd-docs/SKILL.md
   skills/sdd-manual/SKILL.md
   skills/sdd-deploy/SKILL.md
+  skills/sdd-hotfix/SKILL.md
   skills/_shared/instruction-files.md
   skills/_shared/docs-policy.md
   skills/_shared/deploy-profiles.md
@@ -33,9 +34,14 @@ req=(
   templates/docs/technical-dev.md.example
   templates/docs/user-manual.md.example
   templates/deploy/Dockerfile.prod.example
+  templates/deploy/Dockerfile.node.example
+  templates/deploy/Dockerfile.laravel.example
   templates/deploy/docker-compose.prod.example
+  templates/deploy/docker-compose.staging.example
+  templates/deploy/env.prod.example
   templates/deploy/github-actions-deploy.yml.example
   templates/deploy/gitlab-ci.yml.example
+  .github/workflows/kit-ci.yml
   VERSION
   CHANGELOG.md
 )
@@ -61,8 +67,28 @@ grep -q 'sdd-learn' skills/sdd-archive/SKILL.md || { echo "archive missing sdd-l
 grep -q 'sdd-docs' skills/sdd-review/SKILL.md || { echo "review missing sdd-docs offer"; fail=1; }
 grep -q 'sdd-manual' skills/sdd-guide/SKILL.md || { echo "guide missing sdd-manual"; fail=1; }
 grep -q 'sdd-deploy' skills/sdd-guide/SKILL.md || { echo "guide missing sdd-deploy"; fail=1; }
+grep -q 'sdd-hotfix' skills/sdd-guide/SKILL.md || { echo "guide missing sdd-hotfix"; fail=1; }
 grep -q 'sdd-deploy' skills/sdd-review/SKILL.md || { echo "review missing sdd-deploy"; fail=1; }
+grep -q 'sdd-deploy' skills/sdd-archive/SKILL.md || { echo "archive missing sdd-deploy"; fail=1; }
 grep -q 'sdd-deploy' skills/_shared/hooks.md || { echo "hooks missing sdd-deploy"; fail=1; }
+grep -q 'sdd-deploy' templates/project-root/AGENTS.md || { echo "AGENTS missing sdd-deploy"; fail=1; }
+grep -q 'sdd-deploy' templates/project-root/CLAUDE.md || { echo "CLAUDE missing sdd-deploy"; fail=1; }
+grep -q 'sdd-deploy' templates/project-root/GEMINI.md || { echo "GEMINI missing sdd-deploy"; fail=1; }
+grep -q 'sdd-deploy' templates/project-root/rules/sdd-core.md || { echo "sdd-core missing sdd-deploy"; fail=1; }
+grep -q '\.claude/' templates/project-root/GEMINI.md || { echo "GEMINI missing .claude ignore note"; fail=1; }
+grep -q 'Security refresh' skills/sdd-update/SKILL.md || { echo "sdd-update missing Security refresh"; fail=1; }
+grep -q 'P0-A05' skills/_shared/engineering.md || { echo "engineering missing P0-A05"; fail=1; }
+grep -q 'P0-D08' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing P0-D08"; fail=1; }
+grep -q 'Observability' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing Observability"; fail=1; }
+grep -q 'deploy_ci' templates/architecture/architecture.md || { echo "architecture missing deploy_ci"; fail=1; }
+grep -q 'IMAGE_TAG' templates/deploy/docker-compose.prod.example || { echo "compose.prod missing IMAGE_TAG"; fail=1; }
+# Fail if prod image tag :latest is pushed (allow github runner ubuntu-latest)
+if grep -E 'IMAGE_NAME.*:latest|:[a-zA-Z0-9._-]+:latest|"\$IMAGE_NAME:latest"' templates/deploy/github-actions-deploy.yml.example templates/deploy/gitlab-ci.yml.example 2>/dev/null | grep -vq ubuntu-latest; then
+  echo "CI examples still push image :latest tag"; fail=1
+fi
+if grep -q 'IMAGE_TAG:-latest' templates/deploy/docker-compose.prod.example; then
+  echo "compose.prod defaults IMAGE_TAG to latest"; fail=1
+fi
 grep -q 'Infer first' skills/_shared/deploy-profiles.md || { echo "deploy-profiles missing Infer first"; fail=1; }
 grep -q 'github-actions' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy missing github-actions"; fail=1; }
 grep -q 'Official docs first' skills/sdd-deploy/SKILL.md || { echo "sdd-deploy missing Official docs first"; fail=1; }

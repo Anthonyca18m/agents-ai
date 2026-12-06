@@ -10,7 +10,8 @@ description: >-
 # sdd-guide
 
 Orchestrator only. When executing a step, **read and follow** that skill's `SKILL.md`.  
-Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `deploy-profiles.md`.
+Shared: `../_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `deploy-profiles.md`.  
+Incident: prefer **`sdd-hotfix`** over a full feature cycle.
 
 Works in **Cursor**, **Antigravity**, **Claude Code**, **OpenCode**, and **Codex** (see `host-agents.md`).
 
@@ -21,6 +22,7 @@ new-project → onboard → explore → propose → (update)
   → apply (code + #test) → verify
   → review (+ secure-review if critical) (+ git ask) → sync → archive (+ learn)
   → (optional sdd-docs / sdd-manual if #docs or module-complete) → (cross-repo?) → (deploy / sdd-deploy?)
+  → (hotfix / sdd-hotfix when prod incident)
 ```
 
 ## Detect state
@@ -34,6 +36,7 @@ new-project → onboard → explore → propose → (update)
 7. Verified, not reviewed → **`sdd-review`** (auto **`sdd-secure-review`** when critical; then DoD + **Git gate** when complete+tested)
 8. Reviewed, deltas not in `openspec/specs/` → **sync**
 9. Synced → **archive** (+ **`sdd-learn`** 1–3 patterns); then ask cross-repo front/back if needed; if deploy implied → offer **`sdd-deploy`** (hooks Deploy)
+10. Prod incident / urgent patch → **`sdd-hotfix`** (thin path; gates still apply)
 
 Mark the **current** step when you reply.
 

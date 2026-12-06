@@ -1,0 +1,17 @@
+# Laravel PHP-FPM runtime sketch — pair with nginx/caddy in compose.
+# Verify against current PHP/Laravel + Docker docs before use. Pin base tag.
+
+FROM php:8.3-fpm-alpine
+WORKDIR /var/www/html
+RUN apk add --no-cache icu-dev libzip-dev oniguruma-dev \
+    && docker-php-ext-install intl pdo_mysql zip opcache
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --prefer-dist --no-interaction --no-scripts
+COPY . .
+RUN addgroup -S app && adduser -S app -G app \
+    && chown -R app:app /var/www/html/storage /var/www/html/bootstrap/cache
+USER app
+EXPOSE 9000
+HEALTHCHECK CMD php -r 'exit(0);'
+# CMD kept as image default php-fpm; front with nginx/caddy in compose

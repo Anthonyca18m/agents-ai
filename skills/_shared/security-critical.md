@@ -14,7 +14,7 @@ Optional override: `openspec/config.yaml` → `security.critical_surfaces` (exte
 ## Levels
 
 - **L1 App** (always if critical): P0 table below on **touched** surfaces
-- **L2 Edge/ops** (critical AND go-live/ship/public): L2 table below — checklist only, no silent infra
+- **L2 Edge/ops** (critical AND go-live/public deploy): L2 table below — checklist only, no silent infra
 - **L3 External**: suggest human AppSec/light pentest when residual risk high; do not execute
 
 ## Statuses (per control)

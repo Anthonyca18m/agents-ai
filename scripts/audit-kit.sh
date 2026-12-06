@@ -60,7 +60,8 @@ shopt -u nullglob
 
 # --- High: required shared policies ---
 for f in skills/_shared/hooks.md skills/_shared/engineering.md skills/_shared/security-critical.md \
-  skills/_shared/architecture-profiles.md skills/_shared/host-agents.md skills/_shared/instruction-files.md; do
+  skills/_shared/architecture-profiles.md skills/_shared/host-agents.md skills/_shared/instruction-files.md \
+  skills/_shared/docs-policy.md skills/_shared/deploy-profiles.md; do
   if [[ ! -f "$f" ]]; then
     note HIGH "missing shared policy: $f"
     high=$((high + 1))

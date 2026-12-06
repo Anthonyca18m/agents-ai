@@ -45,10 +45,22 @@ Read from **`sdd-deploy`**. Keep `sdd-deploy/SKILL.md` short — this file holds
 
 Templates under `.agents/templates/deploy/` (kit: `templates/deploy/`):
 
-- `Dockerfile.prod.example` → adapt to stack (multi-stage if Node/Go; PHP-FPM+nginx patterns if Laravel)
-- `docker-compose.prod.example` → `restart: unless-stopped`, `env_file`, healthcheck, named services
-- Update or create `.env.example` prod keys only (no secrets)
-- Short deploy notes: tag image, `compose pull && up -d`, rollback = previous tag / `compose` previous
+- Stack Dockerfiles: `Dockerfile.node.example`, `Dockerfile.laravel.example`, or generic `Dockerfile.prod.example`
+- `docker-compose.prod.example` / `docker-compose.staging.example` — `restart`, `env_file`, healthcheck, log rotation
+- `env.prod.example` — keys only (no secrets); require explicit `IMAGE_TAG` (SHA/digest)
+- Short deploy notes: tag image, `compose pull && up -d`, rollback = previous tag
+
+## Observability (lite — SME)
+
+Before calling deploy ready, note or add:
+
+| Item | Guidance |
+| --- | --- |
+| Health | HTTP `/health` (or equivalent) used by HEALTHCHECK |
+| Logs | Compose `logging` max-size/max-file (or host journal); no secrets in log lines |
+| Errors | App does not leak stacks/PII to clients (align P0-06 / P0-A04) |
+
+No APM/enterprise stack required in v1.
 
 ## CI profiles (generate **one** per run)
 

@@ -1,5 +1,6 @@
 # Copy to .github/workflows/deploy.yml — adjust image name and secrets.
 # Deploy is manual: use workflow_dispatch and/or environment protection.
+# P0-D03: push immutable SHA tag only (no floating :latest for prod).
 
 name: deploy
 
@@ -35,7 +36,6 @@ jobs:
           push: true
           tags: |
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
-            ${{ env.IMAGE_NAME }}:latest
 
   deploy:
     needs: build

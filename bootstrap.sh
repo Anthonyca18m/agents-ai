@@ -258,13 +258,13 @@ ensure_host_sdd_gitignore() {
 }
 ensure_host_sdd_gitignore
 
-# Persist hosts hint for onboard/new-project
-if [[ ! -f "$DEST/openspec/architecture.md" && -f "$KIT_ROOT/templates/architecture/architecture.md" ]]; then
-  :
-fi
+# Persist hosts hint for onboard/new-project (architecture.md is seeded by skills, not silently here)
 mkdir -p "$DEST/.agents"
 echo "$HOSTS" > "$DEST/.agents/host-agents.txt"
 echo "    wrote: .agents/host-agents.txt ($HOSTS)"
+if [[ ! -f "$DEST/openspec/architecture.md" ]]; then
+  echo "    note: openspec/architecture.md missing — run sdd-new-project or sdd-onboard to seed it"
+fi
 
 if [[ ! -f "$DEST/package.json" && ! -f "$DEST/composer.json" && ! -f "$DEST/pyproject.toml" ]]; then
   KIND="greenfield"

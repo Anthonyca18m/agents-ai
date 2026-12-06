@@ -8,10 +8,11 @@ Also see `AGENTS.md` (same policies for Cursor / OpenCode / Codex).
 
 ## Default workflow
 
-1. Prefer **`sdd-guide`** (or `/sdd-guide`) — apply → verify → review (secure-review if critical) → sync → archive.
+1. Prefer **`sdd-guide`** (or `/sdd-guide`) — apply → verify → review (secure-review if critical) → sync → archive → (**sdd-deploy** if go-live).
 2. Empty / new app → **`sdd-new-project`** (ask **agent hosts**, then deploy/runtime → stack → `openspec/architecture.md`).
 3. Existing repo → **`sdd-onboard`** after bootstrap.
-4. Read `.claude/skills/_shared/hooks.md`, `engineering.md`, `architecture-profiles.md`, `security-critical.md`, `host-agents.md`.
+4. Read `.claude/skills/_shared/hooks.md`, `engineering.md`, `docs-policy.md`, `architecture-profiles.md`, `security-critical.md`, `deploy-profiles.md`, `host-agents.md`.
+5. Urgent prod fix → **`sdd-hotfix`**.
 
 ## Hard rules
 

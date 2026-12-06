@@ -1,0 +1,18 @@
+# Kit self-check — runs smoke + audit on this agents-ai repo.
+name: kit-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke
+        run: ./scripts/smoke-kit.sh
+      - name: Audit
+        run: ./scripts/audit-kit.sh

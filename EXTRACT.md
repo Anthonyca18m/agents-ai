@@ -8,17 +8,25 @@ This folder is the **agents-ai** / future **agent-sdd** kit source (already push
 agent-sdd/                 # kit repo (this)
 ├── README.md
 ├── EXTRACT.md
+├── VERSION
+├── CHANGELOG.md
 ├── bootstrap.sh
+├── scripts/
+│   ├── smoke-kit.sh
+│   └── audit-kit.sh
+├── .github/workflows/     # kit CI (smoke + audit)
 ├── skills/
 │   ├── _shared/
 │   └── sdd-*/
 └── templates/
     ├── artifacts/
     ├── architecture/
+    ├── deploy/
+    ├── docs/
     ├── gitignore-snippets/
     ├── new-project/
     ├── openspec-layout/
-    └── project-root/   # AGENTS.md, CLAUDE.md, GEMINI.md
+    └── project-root/   # AGENTS.md, CLAUDE.md, GEMINI.md, rules/
 
 ~/projects/
 ├── mi-app-back/           # ./bootstrap.sh ../mi-app-back --hosts=...

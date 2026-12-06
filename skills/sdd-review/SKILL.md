@@ -23,7 +23,7 @@ Runs **after verify**, **before sync** (or right before archive if sync already 
    - No secrets in diff; style matches neighbors
    - If `openspec/architecture.md` present: profile/layers respected (no fat controllers / obvious duplication in the diff)
 3. **Critical secure-review** — if proposal `critical: true` **or** touched surfaces match `security-critical.md`:
-   - Run / follow **`sdd-secure-review`** (L1 P0-01…10 + **client abuse** lens; L2 if ship/public/`#go-live`)
+   - Run / follow **`sdd-secure-review`** (L1 P0-01…10 + **client abuse** lens; L2 if go-live/public/`#go-live`)
    - Require `openspec/changes/<id>/security-review.md` with verdict `pass` | `pass-with-issues` | `waived-by-user`
    - Missing file or `fix-required` → verdict **fix first** (no Git gate yet)
    - `pass-with-issues` → Git gate only after **explicit user OK** this session
