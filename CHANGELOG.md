@@ -4,6 +4,12 @@ All notable changes to this SDD agent kit are documented here.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versioning: [SemVer](https://semver.org/).
 
+## [1.5.1] — 2026-12-05
+
+### Added
+
+- **P0 deploy hardening** (P0-D01…P0-D08) in `deploy-profiles.md`: secrets out of images, non-root, pinned tags, healthcheck, no privileged by default, manual CI deploy, official docs note. Wired into `sdd-deploy` before “ready”.
+
 ## [1.5.0] — 2026-12-05
 
 ### Added
@@ -82,8 +88,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)-inspired. Versi
 Tag releases from the kit repo:
 
 ```bash
-git tag -a v1.5.0 -m "agents-ai v1.5.0"
-git push origin v1.5.0
+git tag -a v1.5.1 -m "agents-ai v1.5.1"
+git push origin v1.5.1
 ```
 
 After a release, refresh host projects:

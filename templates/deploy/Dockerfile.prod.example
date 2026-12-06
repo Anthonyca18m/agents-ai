@@ -20,9 +20,12 @@
 # HEALTHCHECK CMD wget -qO- http://127.0.0.1:3000/health || exit 1
 # CMD ["node", "dist/main.js"]
 
+# Pin a specific tag/digest for prod (P0-D03) — replace with stack runtime.
 FROM alpine:3.20
 WORKDIR /app
-# TODO: replace with real runtime image + non-root user
+# P0-D02: non-root when adapting to real stack
+# RUN addgroup -S app && adduser -S app -G app && chown -R app:app /app
+# USER app
 EXPOSE 8080
 HEALTHCHECK CMD wget -qO- http://127.0.0.1:8080/health || exit 1
 CMD ["echo", "Replace this image with your stack runtime"]

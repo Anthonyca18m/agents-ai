@@ -85,9 +85,36 @@ Before writing deploy artifacts, refresh from **current** docs (hooks § Context
 
 Kit files under `templates/deploy/` are **starting stubs**, not source of truth. If docs disagree with a stub, **follow the docs**.
 
+## P0 deploy hardening (required for `vps-compose` / CI image builds)
+
+Run **after** official docs + writing/adapting artifacts, **before** calling deploy “ready”.  
+Statuses: `MET` | `NOT MET` | `N/A` | `UNVERIFIED` — same rules as `security-critical.md` (evidence `path:line` or short note; no silent pass).
+
+| ID | Control |
+| --- | --- |
+| P0-D01 | No secrets in image or build context (`.dockerignore` excludes `.env*`; no `COPY` of secret files; CI uses secret names only) |
+| P0-D02 | Runtime container runs as **non-root** (`USER` / equivalent) unless N/A justified |
+| P0-D03 | Prod base/runtime image **pinned** (specific tag or digest — avoid floating `:latest` for prod runtime) |
+| P0-D04 | **HEALTHCHECK** (Dockerfile and/or Compose) for the app service |
+| P0-D05 | Prod secrets only via env / secret manager / CI secrets — not committed plaintext in compose/repo |
+| P0-D06 | No `privileged: true` / host network / docker.sock mounts unless explicit user OK + note |
+| P0-D07 | CI deploy job is **manual** and/or protected environment (if CI profile ≠ `none`) |
+| P0-D08 | Official docs consulted this run (Context7 or official URL) — note which |
+
+**Verdict (deploy packaging):**
+
+- Any applicable `NOT MET` → fix before “ready” (or explicit user waiver recorded in chat / change note)
+- Only `UNVERIFIED` left → ready only with explicit user OK
+- All applicable `MET` / justified `N/A` → packaging OK
+
+Still run **L2** via `sdd-secure-review` when prod + critical / `#go-live` (edge/HTTPS/CORS) — P0-D does not replace L2.
+
+Print a short P0-D table in the go-live checklist output (no separate file required in v1 unless user asks).
+
 ## Safety
 
 - Never deploy silently (hooks Deploy + this skill).
 - DB migrations on remote → existing **DB gate**.
 - Critical prod → L2 checklist in `security-critical.md` via `sdd-secure-review` before calling deploy “ready”.
 - Prefer extending existing Dockerfile/compose over duplicate parallel stacks.
+- Apply **P0 deploy hardening** above for Docker/CI packaging.
